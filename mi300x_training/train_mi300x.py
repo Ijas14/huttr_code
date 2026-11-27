@@ -100,6 +100,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--log-every", type=int, default=50)
     p.add_argument("--log-file", type=str, default=None)
     p.add_argument("--dev-tokens", type=int, default=0)
+    p.add_argument("--strata-eval-json", type=str, default=None)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument(
         "--device",
@@ -356,6 +357,38 @@ def _pad_priors_if_needed(pri: Tensor, target_vocab: int) -> Tensor:
 
 
 @torch.no_grad()
+def _eval_batches_bpt(
+    model: Transformer,
+    batches: Any,
+    device: torch.device,
+) -> float:
+    """Evaluate a sequence of (inp, out, msk, pri) batches in bits-per-token (loss / ln(2))."""
+    total_loss = torch.zeros((), device=device, dtype=torch.float32)
+    total_tokens = torch.zeros((), device=device, dtype=torch.float32)
+    for inp, out, msk, pri in batches:
+        pri_in = _pad_priors_if_needed(pri, model.cfg.vocabulary_size)
+        if model.cfg.vocabulary_size > BASE_VOCAB_SIZE:
+            act = model.compute_last_activation(
+                input_tokens=inp, priors=pri_in, cumulative_sequence_lengths=None
+            )
+            logits = model.last_activation_to_logits(act, priors=pri_in)
+            loss = compute_stage1_loss(logits, out, msk, vocab_size=BASE_VOCAB_SIZE)
+        else:
+            loss = model(
+                input_tokens=inp,
+                priors=pri,
+                loss_mask=msk,
+                output_tokens=out,
+                cumulative_sequence_lengths=None,
+            )
+        total_loss = total_loss + loss.to(torch.float32)
+        total_tokens = total_tokens + msk.sum().to(torch.float32)
+
+    denom = max(float(total_tokens.item()), 1.0)
+    return float(total_loss.item()) / denom / math.log(2.0)
+
+
+@torch.no_grad()
 def evaluate_dev_bpt(
     model: Transformer,
     dataset: Full205VRAMDataset,
@@ -366,32 +399,41 @@ def evaluate_dev_bpt(
         return None
     was_training = model.training
     model.eval()
-    total_loss = torch.zeros((), device=device, dtype=torch.float32)
-    total_tokens = torch.zeros((), device=device, dtype=torch.float32)
     try:
-        for inp, out, msk, pri in dataset.iter_dev():
-            pri_in = _pad_priors_if_needed(pri, model.cfg.vocabulary_size)
-            if model.cfg.vocabulary_size > BASE_VOCAB_SIZE:
-                act = model.compute_last_activation(
-                    input_tokens=inp, priors=pri_in, cumulative_sequence_lengths=None
-                )
-                logits = model.last_activation_to_logits(act, priors=pri_in)
-                loss = compute_stage1_loss(logits, out, msk, vocab_size=BASE_VOCAB_SIZE)
-            else:
-                loss = model(
-                    input_tokens=inp,
-                    priors=pri,
-                    loss_mask=msk,
-                    output_tokens=out,
-                    cumulative_sequence_lengths=None,
-                )
-            total_loss = total_loss + loss.to(torch.float32)
-            total_tokens = total_tokens + msk.sum().to(torch.float32)
+        return _eval_batches_bpt(model, dataset.iter_dev(), device)
     finally:
         model.train(was_training)
 
-    denom = max(float(total_tokens.item()), 1.0)
-    return float(total_loss.item()) / denom / math.log(2.0)
+
+@torch.no_grad()
+def _evaluate_dev(
+    model: Transformer,
+    dataset: Full205VRAMDataset,
+    device: torch.device,
+) -> tuple[float | None, dict[str, float] | None]:
+    """Evaluate stratified Dev (S0..S4) if configured, otherwise fallback to tail dev_tokens."""
+    if not getattr(dataset, "has_strata_dev", False):
+        return evaluate_dev_bpt(model, dataset, device), None
+
+    was_training = model.training
+    model.eval()
+    strata_bpt: dict[str, float] = {}
+    weighted_num = 0.0
+    weighted_den = 0.0
+    try:
+        for name, weight, batches in dataset.iter_dev_strata():
+            if not batches:
+                continue
+            bpt_s = _eval_batches_bpt(model, batches, device)
+            strata_bpt[name] = bpt_s
+            weighted_num += weight * bpt_s
+            weighted_den += weight
+    finally:
+        model.train(was_training)
+
+    if not strata_bpt or weighted_den <= 0.0:
+        return None, None
+    return weighted_num / weighted_den, strata_bpt
 
 
 class _TrainLogger:
@@ -613,18 +655,37 @@ def _run_stage(
                 )
 
             if args.eval_every > 0 and (step_idx + 1) % args.eval_every == 0:
-                dev_bpt = evaluate_dev_bpt(model, dataset, device)
+                dev_bpt, strata_bpt = _evaluate_dev(model, dataset, device)
                 if dev_bpt is not None:
-                    logger.log(f"[{stage_name}] ep={ep} step={global_step} dev_bpt={dev_bpt:.4f}")
-                    logger.metric(
-                        {
-                            "event": "eval",
-                            "stage": stage_name,
-                            "ep": ep,
-                            "step": global_step,
-                            "dev_bpt": round(dev_bpt, 6),
-                        }
-                    )
+                    if strata_bpt:
+                        strata_summary = " ".join(
+                            f"{name.split('_', 1)[0]}={val:.4f}"
+                            for name, val in strata_bpt.items()
+                        )
+                        logger.log(
+                            f"[{stage_name}] ep={ep} step={global_step} dev_bpt={dev_bpt:.4f} ({strata_summary})"
+                        )
+                        logger.metric(
+                            {
+                                "event": "eval",
+                                "stage": stage_name,
+                                "ep": ep,
+                                "step": global_step,
+                                "dev_bpt": round(dev_bpt, 6),
+                                "strata": {k: round(v, 6) for k, v in strata_bpt.items()},
+                            }
+                        )
+                    else:
+                        logger.log(f"[{stage_name}] ep={ep} step={global_step} dev_bpt={dev_bpt:.4f}")
+                        logger.metric(
+                            {
+                                "event": "eval",
+                                "stage": stage_name,
+                                "ep": ep,
+                                "step": global_step,
+                                "dev_bpt": round(dev_bpt, 6),
+                            }
+                        )
 
         elapsed = max(time.perf_counter() - t0, 1e-9)
         train_bpt = float(loss_acc.item()) / max(float(tok_acc.item()), 1.0) / math.log(2.0)
@@ -691,6 +752,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     prior_dtype=torch.bfloat16,
                     seed=args.seed,
                     dev_tokens=args.dev_tokens,
+                    strata_eval_json=args.strata_eval_json,
                 )
             return ds_cache[key]
 

@@ -1319,6 +1319,83 @@ def test_train_mi300x_mid_epoch_save_every_and_resume(tmp_path: Path) -> None:
     assert any(r.get("event") == "checkpoint" and "stage1_bf16_latest_step.tch" in r.get("path", "") for r in metrics)
 
 
+def test_train_mi300x_strata_eval_json_logs_and_metrics(tmp_path: Path) -> None:
+    import json
+    import numpy as np
+    from mi300x_training.train_mi300x import main as train_main
+
+    # 160 tokens: 5 strata spans of 20 tokens each (4 title + 16 body) + 60 non-dev tokens
+    n_total = 160
+    data_dir = tmp_path / "priors_205"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(314)
+    tokens = rng.integers(0, 205, size=n_total, dtype=np.uint8)
+    mask = np.ones(n_total, dtype=np.uint8)
+    for start in range(0, 100, 20):
+        mask[start : start + 4] = 0
+    priors = rng.integers(1, 255, size=(n_total, 205), dtype=np.uint8)
+    tokens.tofile(data_dir / "aligned_tokens.uint8")
+    mask.tofile(data_dir / "loss_mask.uint8")
+    priors.tofile(data_dir / "priors_full205.ufp8")
+    (data_dir / "mass_diagnostic.json").write_text(
+        json.dumps({"format": "full205_ufp8", "n_tokens": n_total}), encoding="utf-8"
+    )
+
+    strata_defs = [
+        ("S0_very_easy", 0.05, [{"aligned_start": 0, "aligned_end": 20}]),
+        ("S1_easy", 0.10, [{"aligned_start": 20, "aligned_end": 40}]),
+        ("S2_medium", 0.25, [{"aligned_start": 40, "aligned_end": 60}]),
+        ("S3_hard", 0.45, [{"aligned_start": 60, "aligned_end": 80}]),
+        ("S4_extreme", 0.15, [{"aligned_start": 80, "aligned_end": 100}]),
+    ]
+    strata_json = tmp_path / "stratified_dev_spans.json"
+    strata_json.write_text(
+        json.dumps({"strata": {n: {"weight": w, "spans": sp} for n, w, sp in strata_defs}}),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "ckpt_strata"
+    rc = train_main([
+        "--mode", "stage1_bf16",
+        "--data-dir", str(data_dir),
+        "--out-dir", str(out_dir),
+        "--strata-eval-json", str(strata_json),
+        "--device", "cpu",
+        "--no-require-fla",
+        "--batch-size", "1",
+        "--seq-len", "16",
+        "--dev-tokens", "0",
+        "--eval-every", "2",
+        "--log-every", "2",
+        "--vocab-pad", "205",
+        "--loss-mode", "ce_205",
+        "--compile-mode", "off",
+        "--sdpa", "math",
+        "--optimizer", "batched_muon",
+        "--stage1-epochs", "1",
+    ])
+    assert rc == 0
+
+    log_text = (out_dir / "train.log").read_text(encoding="utf-8")
+    assert "dev_bpt=" in log_text
+    for tag in ("S0=", "S1=", "S2=", "S3=", "S4="):
+        assert tag in log_text, f"Missing {tag} in train.log:\n{log_text}"
+
+    records = [
+        json.loads(line)
+        for line in (out_dir / "metrics.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    eval_recs = [r for r in records if r.get("event") == "eval"]
+    assert len(eval_recs) >= 1
+    ev = eval_recs[0]
+    assert "strata" in ev
+    assert set(ev["strata"].keys()) == {n for n, _, _ in strata_defs}
+    expected_w_bpt = sum(w * ev["strata"][n] for n, w, _ in strata_defs) / sum(w for _, w, _ in strata_defs)
+    assert ev["dev_bpt"] == pytest.approx(expected_w_bpt, abs=1e-4)
+
+
+
 
 
 

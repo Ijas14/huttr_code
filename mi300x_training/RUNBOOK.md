@@ -123,7 +123,8 @@ python3 -m mi300x_training.train_mi300x \
   --bench-json /scratch/hutter_prz/bench_mi300x.json \
   --mode stage1_bf16 \
   --stage1-epochs 3 \
-  --dev-tokens 1500000 \
+  --strata-eval-json mi300x_training/stratified_dev_spans.json \
+  --dev-tokens 0 \
   --lr 1.5e-5 \
   --log-every 50 \
   --eval-every 500 \
@@ -143,7 +144,8 @@ python3 -m mi300x_training.train_mi300x \
   --cooldown-epochs 1 \
   --total-steps 10134 \
   --lr 6e-5 \
-  --dev-tokens 1500000 \
+  --strata-eval-json mi300x_training/stratified_dev_spans.json \
+  --dev-tokens 0 \
   --log-every 50 \
   --eval-every 500 \
   --save-every 500
@@ -165,7 +167,8 @@ python3 -m mi300x_training.train_mi300x \
   --cooldown-epochs 1 \
   --total-steps 10134 \
   --lr 6e-5 \
-  --dev-tokens 1500000 \
+  --strata-eval-json mi300x_training/stratified_dev_spans.json \
+  --dev-tokens 0 \
   --log-every 50 \
   --eval-every 500 \
   --save-every 500

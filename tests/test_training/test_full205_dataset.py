@@ -635,3 +635,217 @@ def test_mi300x_dataset_has_zero_t4_coupling():
             mod = node.module or ""
             assert not mod.startswith("training."), f"Forbidden import-from: {mod}"
 
+
+def test_build_strata_eval_json_exact_aligned_spans_and_weights(tmp_path):
+    """Verify build_strata_eval_json computes exact aligned spans (title+body) and population weights."""
+    from mi300x_training.build_strata_eval_json import STRATA_NAMES, main as build_main
+
+    # 10 articles: 2 per stratum, alternating order to verify order[a] title lookup
+    order = np.array([9, 8, 7, 6, 5, 4, 3, 2, 1, 0], dtype=np.int32)
+    # Original title lengths for orig_id 0..9: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    orig_tlens = [2 + i for i in range(10)]
+    titles_bounds = np.zeros(11, dtype=np.int32)
+    titles_bounds[1:] = np.cumsum(orig_tlens, dtype=np.int32)
+    # Body lengths in reordered order 0..9
+    blens = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65]
+    bounds = np.zeros(11, dtype=np.int32)
+    bounds[1:] = np.cumsum(blens, dtype=np.int32)
+
+    bpts = [1.1, 1.4, 1.6, 1.9, 2.1, 2.4, 2.6, 2.9, 3.2, 3.8]
+    tsv_path = tmp_path / "difficulty.tsv"
+    lines = ["order_idx\torig_article_id\tn_tokens\tppmd_bits\tppmd_bytes\tppmd_bpt\tmean_top1"]
+    for a in range(10):
+        bits = blens[a] * bpts[a]
+        lines.append(f"{a}\t{int(order[a])}\t{blens[a]}\t{bits:.4f}\t{bits/8:.2f}\t{bpts[a]:.6f}\t0.5")
+    tsv_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    bounds_path = tmp_path / "bounds.int32"
+    tbounds_path = tmp_path / "tbounds.int32"
+    order_path = tmp_path / "order.int32"
+    out_json = tmp_path / "stratified_dev_spans.json"
+    bounds.tofile(str(bounds_path))
+    titles_bounds.tofile(str(tbounds_path))
+    order.tofile(str(order_path))
+
+    rc = build_main([
+        "--difficulty-tsv", str(tsv_path),
+        "--bounds", str(bounds_path),
+        "--titles-bounds", str(tbounds_path),
+        "--order", str(order_path),
+        "--out-json", str(out_json),
+    ])
+    assert rc == 0
+    payload = json.loads(out_json.read_text(encoding="utf-8"))
+    assert list(payload["strata"].keys()) == list(STRATA_NAMES)
+
+    # Expected aligned positions in aligned_tokens.uint8
+    cursor = 0
+    expected_spans = {}
+    for a in range(10):
+        t_len = orig_tlens[int(order[a])]
+        b_len = blens[a]
+        expected_spans[a] = (cursor, cursor + t_len + b_len, cursor + t_len, t_len, b_len)
+        cursor += t_len + b_len
+
+    total_body = sum(blens)
+    assert payload["total_body_tokens"] == total_body
+    assert payload["total_aligned_tokens"] == cursor
+
+    # Each stratum has 2 articles -> even_arts picks index 0 of the stratum (order_idx 0, 2, 4, 6, 8)
+    expected_strata_body = [20 + 25, 30 + 35, 40 + 45, 50 + 55, 60 + 65]
+    expected_picked = [0, 2, 4, 6, 8]
+    for s_idx, s_name in enumerate(STRATA_NAMES):
+        s_info = payload["strata"][s_name]
+        assert s_info["weight"] == pytest.approx(expected_strata_body[s_idx] / total_body, rel=1e-9)
+        assert len(s_info["spans"]) == 1
+        sp = s_info["spans"][0]
+        a = expected_picked[s_idx]
+        exp_start, exp_end, exp_bstart, exp_tlen, exp_blen = expected_spans[a]
+        assert sp["order_idx"] == a
+        assert sp["aligned_start"] == exp_start
+        assert sp["aligned_end"] == exp_end
+        assert sp["body_start"] == exp_bstart
+        assert sp["title_tokens"] == exp_tlen
+        assert sp["body_tokens"] == exp_blen
+
+
+def test_full205_vram_dataset_strata_eval_masking_and_causal_alignment(tmp_path):
+    """Verify strata_eval_json zeros loss_mask in iter_epoch() and yields causally aligned S0..S4 batches."""
+    import torch
+    from mi300x_training.mi300x_dataset import Full205VRAMDataset
+
+    # Build a deterministic 240-token dataset: 120 title/body mixed tokens
+    # Layout: 10 articles of 24 tokens each (4 title tokens mask=0 + 20 body tokens mask=1)
+    # Dev spans: 5 strata using articles 0 (24 tok > seq_len+1), 2, 4, 6, and a short subspan [216, 224) (< seq_len+1=17)
+    n_total = 240
+    seq_len = 16
+    batch_size = 2
+    d = tmp_path / "full205"
+    d.mkdir()
+
+    tokens = (np.arange(n_total, dtype=np.int64) % 205).astype(np.uint8)
+    loss_mask_np = np.ones(n_total, dtype=np.uint8)
+    for art_start in range(0, n_total, 24):
+        loss_mask_np[art_start : art_start + 4] = 0  # 4-token title
+    rng = np.random.default_rng(77)
+    priors_u8 = rng.integers(1, 255, size=(n_total, 205), dtype=np.uint8)
+
+    tokens.tofile(str(d / "aligned_tokens.uint8"))
+    loss_mask_np.tofile(str(d / "loss_mask.uint8"))
+    priors_u8.tofile(str(d / "priors_full205.ufp8"))
+    (d / "mass_diagnostic.json").write_text(
+        json.dumps({"format": "full205_ufp8", "n_tokens": n_total}), encoding="utf-8"
+    )
+
+    strata_defs = [
+        ("S0_very_easy", 0.05, [{"aligned_start": 0, "aligned_end": 24}]),       # > seq_len + 1
+        ("S1_easy", 0.10, [{"aligned_start": 48, "aligned_end": 72}]),           # > seq_len + 1
+        ("S2_medium", 0.25, [{"aligned_start": 96, "aligned_end": 120}]),        # > seq_len + 1
+        ("S3_hard", 0.45, [{"aligned_start": 144, "aligned_end": 168}]),         # > seq_len + 1
+        ("S4_extreme", 0.15, [{"aligned_start": 216, "aligned_end": 228}]),      # 12 tok < seq_len + 1 (short span!)
+    ]
+    strata_json = tmp_path / "strata.json"
+    strata_json.write_text(
+        json.dumps({
+            "strata": {
+                name: {"weight": w, "spans": spans}
+                for name, w, spans in strata_defs
+            }
+        }),
+        encoding="utf-8",
+    )
+
+    # Without strata_eval_json: iter_dev_strata() is empty
+    ds_plain = Full205VRAMDataset(d, seq_len=seq_len, batch_size=batch_size, device="cpu")
+    assert list(ds_plain.iter_dev_strata()) == []
+
+    # With strata_eval_json
+    ds = Full205VRAMDataset(
+        d,
+        seq_len=seq_len,
+        batch_size=batch_size,
+        device="cpu",
+        prior_dtype=torch.float32,
+        strata_eval_json=strata_json,
+    )
+
+    dev_token_set: set[int] = set()
+    for _, _, spans in strata_defs:
+        for sp in spans:
+            for pos in range(sp["aligned_start"], sp["aligned_end"]):
+                dev_token_set.add(pos)
+                assert int(ds.loss_mask[pos].item()) == 0, f"Dev token {pos} not masked in ds.loss_mask"
+
+    # Verify non-dev body tokens remain active in ds.loss_mask
+    assert int(ds.loss_mask[28].item()) == 1  # article 1 body token
+
+    # Verify iter_epoch() NEVER trains on Dev tokens (mask == False on every Dev target)
+    active_train_tokens = 0
+    for inp, out, msk, pri in ds.iter_epoch(0):
+        for b in range(inp.shape[0]):
+            for t in range(seq_len):
+                # Since tokens = pos % 205, check matching positions or verify directly against window
+                pass
+        active_train_tokens += int(msk.sum().item())
+    assert active_train_tokens > 0
+    # More specifically: check every train window start s in [0, n_train_windows)
+    for w in range(ds.n_train_windows):
+        s = w * seq_len
+        _, _, m_w, _ = ds._gather_batch([s])
+        for t in range(seq_len):
+            target_pos = s + 1 + t
+            if target_pos in dev_token_set:
+                assert not bool(m_w[0, t].item()), f"Leakage: train window target {target_pos} is unmasked!"
+
+    # Verify iter_dev_strata() yields all 5 strata with non-empty causally aligned batches
+    yielded = list(ds.iter_dev_strata())
+    assert [name for name, _, _ in yielded] == [n for n, _, _ in strata_defs]
+
+    for (name, weight, batches), (exp_name, exp_w, spans) in zip(yielded, strata_defs, strict=True):
+        assert name == exp_name
+        assert weight == pytest.approx(exp_w)
+        assert len(batches) > 0, f"Stratum {name} yielded 0 batches"
+        total_active_in_stratum = 0
+        sp_start = spans[0]["aligned_start"]
+        sp_end = spans[0]["aligned_end"]
+        expected_body_positions = {p for p in range(sp_start + 4, sp_end)}  # 4 title tokens at start
+        seen_active_positions: set[int] = set()
+
+        for inp, out, msk, pri in batches:
+            assert inp.ndim == 2 and inp.shape[1] == seq_len
+            assert out.shape == inp.shape
+            assert msk.shape == inp.shape
+            assert pri.shape == (inp.shape[0], seq_len, 205)
+            assert torch.equal(out[:, :-1], inp[:, 1:])
+            assert torch.all(pri > 0.0)
+            row_sums = pri.float().sum(dim=-1)
+            assert float(torch.max(torch.abs(row_sums - 1.0))) <= 1e-5
+            total_active_in_stratum += int(msk.sum().item())
+
+            # Match each row against its exact start offset in aligned_tokens
+            for b in range(inp.shape[0]):
+                matched_s = None
+                for cand_s in range(sp_start, sp_end):
+                    if cand_s + seq_len + 1 <= n_total and torch.equal(
+                        inp[b], torch.from_numpy(tokens[cand_s : cand_s + seq_len].astype(np.int64))
+                    ):
+                        matched_s = cand_s
+                        break
+                assert matched_s is not None, f"Could not align {name} row to aligned_tokens"
+                assert torch.equal(
+                    out[b], torch.from_numpy(tokens[matched_s + 1 : matched_s + 1 + seq_len].astype(np.int64))
+                )
+                expected_f32 = decode_ufp8_np(priors_u8[matched_s : matched_s + seq_len])
+                expected_f32 = expected_f32 / expected_f32.sum(axis=-1, keepdims=True)
+                assert float(torch.max(torch.abs(pri[b].float() - torch.from_numpy(expected_f32)))) <= 1e-5
+                for t in range(seq_len):
+                    if bool(msk[b, t].item()):
+                        out_pos = matched_s + 1 + t
+                        assert out_pos in expected_body_positions, (
+                            f"Stratum {name} scored non-body or out-of-span pos {out_pos}"
+                        )
+                        seen_active_positions.add(out_pos)
+
+        assert total_active_in_stratum == len(expected_body_positions)
+        assert seen_active_positions == expected_body_positions
+

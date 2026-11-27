@@ -44,6 +44,7 @@ CODE_REQUIRED=(
     "mi300x_training/mi300x_dataset.py"
     "mi300x_training/bench_mi300x.py"
     "mi300x_training/train_mi300x.py"
+    "mi300x_training/build_strata_eval_json.py"
     "mi300x_training/precompute_full205_ppmd.cpp"
     "mi300x_training/ufp8.h"
     "mi300x_training/Makefile"
@@ -65,6 +66,9 @@ CODE_REQUIRED=(
 
 if [[ -f "$REPO_ROOT/mi300x_training/mi300x_train.ipynb" ]]; then
     CODE_REQUIRED+=("mi300x_training/mi300x_train.ipynb")
+fi
+if [[ -f "$REPO_ROOT/mi300x_training/stratified_dev_spans.json" ]]; then
+    CODE_REQUIRED+=("mi300x_training/stratified_dev_spans.json")
 fi
 
 for f in "${CODE_REQUIRED[@]}"; do

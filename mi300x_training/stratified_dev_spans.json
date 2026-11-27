@@ -1,0 +1,3519 @@
+{
+  "version": 1,
+  "total_aligned_tokens": 444510200,
+  "total_body_tokens": 443264305,
+  "dev_body_tokens": 1521745,
+  "dev_aligned_tokens": 1525792,
+  "strata": {
+    "S0_very_easy": {
+      "weight": 0.04182197571717398,
+      "full_body_tokens": 18538189,
+      "dev_body_tokens": 98906,
+      "dev_aligned_tokens": 99449,
+      "n_articles": 43,
+      "spans": [
+        {
+          "order_idx": 3,
+          "orig_article_id": 27980,
+          "aligned_start": 1191,
+          "aligned_end": 1606,
+          "body_start": 1195,
+          "title_tokens": 4,
+          "body_tokens": 411
+        },
+        {
+          "order_idx": 345,
+          "orig_article_id": 36170,
+          "aligned_start": 515560,
+          "aligned_end": 516369,
+          "body_start": 515568,
+          "title_tokens": 8,
+          "body_tokens": 801
+        },
+        {
+          "order_idx": 567,
+          "orig_article_id": 53243,
+          "aligned_start": 743941,
+          "aligned_end": 745019,
+          "body_start": 743949,
+          "title_tokens": 8,
+          "body_tokens": 1070
+        },
+        {
+          "order_idx": 764,
+          "orig_article_id": 35675,
+          "aligned_start": 904422,
+          "aligned_end": 905109,
+          "body_start": 904431,
+          "title_tokens": 9,
+          "body_tokens": 678
+        },
+        {
+          "order_idx": 1221,
+          "orig_article_id": 105112,
+          "aligned_start": 1910927,
+          "aligned_end": 1939797,
+          "body_start": 1910943,
+          "title_tokens": 16,
+          "body_tokens": 28854
+        },
+        {
+          "order_idx": 1933,
+          "orig_article_id": 6534,
+          "aligned_start": 3917152,
+          "aligned_end": 3917546,
+          "body_start": 3917164,
+          "title_tokens": 12,
+          "body_tokens": 382
+        },
+        {
+          "order_idx": 2532,
+          "orig_article_id": 7024,
+          "aligned_start": 6116951,
+          "aligned_end": 6118858,
+          "body_start": 6116961,
+          "title_tokens": 10,
+          "body_tokens": 1897
+        },
+        {
+          "order_idx": 5098,
+          "orig_article_id": 86311,
+          "aligned_start": 17040593,
+          "aligned_end": 17043584,
+          "body_start": 17040605,
+          "title_tokens": 12,
+          "body_tokens": 2979
+        },
+        {
+          "order_idx": 10113,
+          "orig_article_id": 12089,
+          "aligned_start": 37276901,
+          "aligned_end": 37277881,
+          "body_start": 37276913,
+          "title_tokens": 12,
+          "body_tokens": 968
+        },
+        {
+          "order_idx": 17106,
+          "orig_article_id": 33681,
+          "aligned_start": 60921842,
+          "aligned_end": 60922043,
+          "body_start": 60921848,
+          "title_tokens": 6,
+          "body_tokens": 195
+        },
+        {
+          "order_idx": 22044,
+          "orig_article_id": 97045,
+          "aligned_start": 79763754,
+          "aligned_end": 79764284,
+          "body_start": 79763765,
+          "title_tokens": 11,
+          "body_tokens": 519
+        },
+        {
+          "order_idx": 35442,
+          "orig_article_id": 103763,
+          "aligned_start": 122396081,
+          "aligned_end": 122398638,
+          "body_start": 122396090,
+          "title_tokens": 9,
+          "body_tokens": 2548
+        },
+        {
+          "order_idx": 43301,
+          "orig_article_id": 48526,
+          "aligned_start": 161960510,
+          "aligned_end": 161961303,
+          "body_start": 161960527,
+          "title_tokens": 17,
+          "body_tokens": 776
+        },
+        {
+          "order_idx": 48085,
+          "orig_article_id": 80653,
+          "aligned_start": 180764313,
+          "aligned_end": 180764731,
+          "body_start": 180764331,
+          "title_tokens": 18,
+          "body_tokens": 400
+        },
+        {
+          "order_idx": 64073,
+          "orig_article_id": 110624,
+          "aligned_start": 247063141,
+          "aligned_end": 247064961,
+          "body_start": 247063158,
+          "title_tokens": 17,
+          "body_tokens": 1803
+        },
+        {
+          "order_idx": 67213,
+          "orig_article_id": 29541,
+          "aligned_start": 256362165,
+          "aligned_end": 256362264,
+          "body_start": 256362174,
+          "title_tokens": 9,
+          "body_tokens": 90
+        },
+        {
+          "order_idx": 73385,
+          "orig_article_id": 111220,
+          "aligned_start": 284783194,
+          "aligned_end": 284800227,
+          "body_start": 284783208,
+          "title_tokens": 14,
+          "body_tokens": 17019
+        },
+        {
+          "order_idx": 77849,
+          "orig_article_id": 41544,
+          "aligned_start": 308601415,
+          "aligned_end": 308603552,
+          "body_start": 308601426,
+          "title_tokens": 11,
+          "body_tokens": 2126
+        },
+        {
+          "order_idx": 80568,
+          "orig_article_id": 27527,
+          "aligned_start": 322194787,
+          "aligned_end": 322195104,
+          "body_start": 322194808,
+          "title_tokens": 21,
+          "body_tokens": 296
+        },
+        {
+          "order_idx": 84269,
+          "orig_article_id": 111543,
+          "aligned_start": 336147848,
+          "aligned_end": 336148539,
+          "body_start": 336147856,
+          "title_tokens": 8,
+          "body_tokens": 683
+        },
+        {
+          "order_idx": 85778,
+          "orig_article_id": 86451,
+          "aligned_start": 341866117,
+          "aligned_end": 341866871,
+          "body_start": 341866125,
+          "title_tokens": 8,
+          "body_tokens": 746
+        },
+        {
+          "order_idx": 90042,
+          "orig_article_id": 78630,
+          "aligned_start": 366785375,
+          "aligned_end": 366787223,
+          "body_start": 366785389,
+          "title_tokens": 14,
+          "body_tokens": 1834
+        },
+        {
+          "order_idx": 92772,
+          "orig_article_id": 79771,
+          "aligned_start": 377388695,
+          "aligned_end": 377395365,
+          "body_start": 377388710,
+          "title_tokens": 15,
+          "body_tokens": 6655
+        },
+        {
+          "order_idx": 94985,
+          "orig_article_id": 8845,
+          "aligned_start": 386054002,
+          "aligned_end": 386055541,
+          "body_start": 386054013,
+          "title_tokens": 11,
+          "body_tokens": 1528
+        },
+        {
+          "order_idx": 97784,
+          "orig_article_id": 110246,
+          "aligned_start": 397799300,
+          "aligned_end": 397799853,
+          "body_start": 397799310,
+          "title_tokens": 10,
+          "body_tokens": 543
+        },
+        {
+          "order_idx": 100806,
+          "orig_article_id": 32216,
+          "aligned_start": 408137770,
+          "aligned_end": 408137967,
+          "body_start": 408137788,
+          "title_tokens": 18,
+          "body_tokens": 179
+        },
+        {
+          "order_idx": 102223,
+          "orig_article_id": 112136,
+          "aligned_start": 412671092,
+          "aligned_end": 412675935,
+          "body_start": 412671107,
+          "title_tokens": 15,
+          "body_tokens": 4828
+        },
+        {
+          "order_idx": 103344,
+          "orig_article_id": 115926,
+          "aligned_start": 417718590,
+          "aligned_end": 417720301,
+          "body_start": 417718607,
+          "title_tokens": 17,
+          "body_tokens": 1694
+        },
+        {
+          "order_idx": 104275,
+          "orig_article_id": 12499,
+          "aligned_start": 419528866,
+          "aligned_end": 419529690,
+          "body_start": 419528873,
+          "title_tokens": 7,
+          "body_tokens": 817
+        },
+        {
+          "order_idx": 104706,
+          "orig_article_id": 106064,
+          "aligned_start": 420233484,
+          "aligned_end": 420234145,
+          "body_start": 420233509,
+          "title_tokens": 25,
+          "body_tokens": 636
+        },
+        {
+          "order_idx": 105148,
+          "orig_article_id": 93186,
+          "aligned_start": 420823777,
+          "aligned_end": 420824600,
+          "body_start": 420823789,
+          "title_tokens": 12,
+          "body_tokens": 811
+        },
+        {
+          "order_idx": 105377,
+          "orig_article_id": 30463,
+          "aligned_start": 420965046,
+          "aligned_end": 420965386,
+          "body_start": 420965052,
+          "title_tokens": 6,
+          "body_tokens": 334
+        },
+        {
+          "order_idx": 105600,
+          "orig_article_id": 30429,
+          "aligned_start": 421054375,
+          "aligned_end": 421054750,
+          "body_start": 421054388,
+          "title_tokens": 13,
+          "body_tokens": 362
+        },
+        {
+          "order_idx": 106409,
+          "orig_article_id": 42018,
+          "aligned_start": 423979283,
+          "aligned_end": 423989932,
+          "body_start": 423979305,
+          "title_tokens": 22,
+          "body_tokens": 10627
+        },
+        {
+          "order_idx": 107812,
+          "orig_article_id": 71688,
+          "aligned_start": 432787510,
+          "aligned_end": 432788204,
+          "body_start": 432787520,
+          "title_tokens": 10,
+          "body_tokens": 684
+        },
+        {
+          "order_idx": 109031,
+          "orig_article_id": 13126,
+          "aligned_start": 438749805,
+          "aligned_end": 438750341,
+          "body_start": 438749821,
+          "title_tokens": 16,
+          "body_tokens": 520
+        },
+        {
+          "order_idx": 109241,
+          "orig_article_id": 94486,
+          "aligned_start": 438865693,
+          "aligned_end": 438866124,
+          "body_start": 438865713,
+          "title_tokens": 20,
+          "body_tokens": 411
+        },
+        {
+          "order_idx": 115989,
+          "orig_article_id": 24713,
+          "aligned_start": 443881695,
+          "aligned_end": 443881962,
+          "body_start": 443881705,
+          "title_tokens": 10,
+          "body_tokens": 257
+        },
+        {
+          "order_idx": 116476,
+          "orig_article_id": 22840,
+          "aligned_start": 444088967,
+          "aligned_end": 444089218,
+          "body_start": 444088975,
+          "title_tokens": 8,
+          "body_tokens": 243
+        },
+        {
+          "order_idx": 116726,
+          "orig_article_id": 21187,
+          "aligned_start": 444171080,
+          "aligned_end": 444171210,
+          "body_start": 444171094,
+          "title_tokens": 14,
+          "body_tokens": 116
+        },
+        {
+          "order_idx": 116920,
+          "orig_article_id": 21684,
+          "aligned_start": 444207369,
+          "aligned_end": 444207507,
+          "body_start": 444207383,
+          "title_tokens": 14,
+          "body_tokens": 124
+        },
+        {
+          "order_idx": 117326,
+          "orig_article_id": 33435,
+          "aligned_start": 444348167,
+          "aligned_end": 444348414,
+          "body_start": 444348180,
+          "title_tokens": 13,
+          "body_tokens": 234
+        },
+        {
+          "order_idx": 117555,
+          "orig_article_id": 33901,
+          "aligned_start": 444398497,
+          "aligned_end": 444398738,
+          "body_start": 444398510,
+          "title_tokens": 13,
+          "body_tokens": 228
+        }
+      ]
+    },
+    "S1_easy": {
+      "weight": 0.08636511572931639,
+      "full_body_tokens": 38282573,
+      "dev_body_tokens": 125824,
+      "dev_aligned_tokens": 126327,
+      "n_articles": 43,
+      "spans": [
+        {
+          "order_idx": 11,
+          "orig_article_id": 27971,
+          "aligned_start": 4726,
+          "aligned_end": 5197,
+          "body_start": 4730,
+          "title_tokens": 4,
+          "body_tokens": 467
+        },
+        {
+          "order_idx": 1308,
+          "orig_article_id": 11047,
+          "aligned_start": 2472168,
+          "aligned_end": 2473108,
+          "body_start": 2472178,
+          "title_tokens": 10,
+          "body_tokens": 930
+        },
+        {
+          "order_idx": 2655,
+          "orig_article_id": 52413,
+          "aligned_start": 6423635,
+          "aligned_end": 6424238,
+          "body_start": 6423657,
+          "title_tokens": 22,
+          "body_tokens": 581
+        },
+        {
+          "order_idx": 4486,
+          "orig_article_id": 9979,
+          "aligned_start": 14108598,
+          "aligned_end": 14111179,
+          "body_start": 14108615,
+          "title_tokens": 17,
+          "body_tokens": 2564
+        },
+        {
+          "order_idx": 6223,
+          "orig_article_id": 63442,
+          "aligned_start": 22980520,
+          "aligned_end": 22981956,
+          "body_start": 22980528,
+          "title_tokens": 8,
+          "body_tokens": 1428
+        },
+        {
+          "order_idx": 10033,
+          "orig_article_id": 12312,
+          "aligned_start": 37147947,
+          "aligned_end": 37149932,
+          "body_start": 37147955,
+          "title_tokens": 8,
+          "body_tokens": 1977
+        },
+        {
+          "order_idx": 11658,
+          "orig_article_id": 9187,
+          "aligned_start": 41624279,
+          "aligned_end": 41625615,
+          "body_start": 41624283,
+          "title_tokens": 4,
+          "body_tokens": 1332
+        },
+        {
+          "order_idx": 17503,
+          "orig_article_id": 97202,
+          "aligned_start": 62404171,
+          "aligned_end": 62407878,
+          "body_start": 62404181,
+          "title_tokens": 10,
+          "body_tokens": 3697
+        },
+        {
+          "order_idx": 22046,
+          "orig_article_id": 96986,
+          "aligned_start": 79764824,
+          "aligned_end": 79765977,
+          "body_start": 79764834,
+          "title_tokens": 10,
+          "body_tokens": 1143
+        },
+        {
+          "order_idx": 24492,
+          "orig_article_id": 88525,
+          "aligned_start": 89398001,
+          "aligned_end": 89404605,
+          "body_start": 89398008,
+          "title_tokens": 7,
+          "body_tokens": 6597
+        },
+        {
+          "order_idx": 25805,
+          "orig_article_id": 69847,
+          "aligned_start": 94632482,
+          "aligned_end": 94638166,
+          "body_start": 94632492,
+          "title_tokens": 10,
+          "body_tokens": 5674
+        },
+        {
+          "order_idx": 35707,
+          "orig_article_id": 84194,
+          "aligned_start": 123458924,
+          "aligned_end": 123460555,
+          "body_start": 123458930,
+          "title_tokens": 6,
+          "body_tokens": 1625
+        },
+        {
+          "order_idx": 41623,
+          "orig_article_id": 50026,
+          "aligned_start": 156020962,
+          "aligned_end": 156024410,
+          "body_start": 156020976,
+          "title_tokens": 14,
+          "body_tokens": 3434
+        },
+        {
+          "order_idx": 42548,
+          "orig_article_id": 46278,
+          "aligned_start": 159556424,
+          "aligned_end": 159557170,
+          "body_start": 159556436,
+          "title_tokens": 12,
+          "body_tokens": 734
+        },
+        {
+          "order_idx": 43387,
+          "orig_article_id": 54269,
+          "aligned_start": 162200340,
+          "aligned_end": 162206359,
+          "body_start": 162200358,
+          "title_tokens": 18,
+          "body_tokens": 6001
+        },
+        {
+          "order_idx": 45674,
+          "orig_article_id": 48190,
+          "aligned_start": 171632297,
+          "aligned_end": 171633321,
+          "body_start": 171632308,
+          "title_tokens": 11,
+          "body_tokens": 1013
+        },
+        {
+          "order_idx": 49654,
+          "orig_article_id": 30003,
+          "aligned_start": 186181500,
+          "aligned_end": 186181742,
+          "body_start": 186181516,
+          "title_tokens": 16,
+          "body_tokens": 226
+        },
+        {
+          "order_idx": 60786,
+          "orig_article_id": 3559,
+          "aligned_start": 229432888,
+          "aligned_end": 229435711,
+          "body_start": 229432901,
+          "title_tokens": 13,
+          "body_tokens": 2810
+        },
+        {
+          "order_idx": 66149,
+          "orig_article_id": 28545,
+          "aligned_start": 254814443,
+          "aligned_end": 254814624,
+          "body_start": 254814451,
+          "title_tokens": 8,
+          "body_tokens": 173
+        },
+        {
+          "order_idx": 67993,
+          "orig_article_id": 103718,
+          "aligned_start": 258544382,
+          "aligned_end": 258544991,
+          "body_start": 258544395,
+          "title_tokens": 13,
+          "body_tokens": 596
+        },
+        {
+          "order_idx": 72256,
+          "orig_article_id": 114802,
+          "aligned_start": 277826845,
+          "aligned_end": 277835277,
+          "body_start": 277826850,
+          "title_tokens": 5,
+          "body_tokens": 8427
+        },
+        {
+          "order_idx": 73475,
+          "orig_article_id": 38496,
+          "aligned_start": 285412777,
+          "aligned_end": 285414094,
+          "body_start": 285412789,
+          "title_tokens": 12,
+          "body_tokens": 1305
+        },
+        {
+          "order_idx": 75734,
+          "orig_article_id": 70138,
+          "aligned_start": 297402237,
+          "aligned_end": 297413396,
+          "body_start": 297402244,
+          "title_tokens": 7,
+          "body_tokens": 11152
+        },
+        {
+          "order_idx": 78685,
+          "orig_article_id": 72014,
+          "aligned_start": 312815628,
+          "aligned_end": 312816095,
+          "body_start": 312815647,
+          "title_tokens": 19,
+          "body_tokens": 448
+        },
+        {
+          "order_idx": 80914,
+          "orig_article_id": 36544,
+          "aligned_start": 323655007,
+          "aligned_end": 323658702,
+          "body_start": 323655031,
+          "title_tokens": 24,
+          "body_tokens": 3671
+        },
+        {
+          "order_idx": 82144,
+          "orig_article_id": 16794,
+          "aligned_start": 328823288,
+          "aligned_end": 328830081,
+          "body_start": 328823306,
+          "title_tokens": 18,
+          "body_tokens": 6775
+        },
+        {
+          "order_idx": 83871,
+          "orig_article_id": 110744,
+          "aligned_start": 335071954,
+          "aligned_end": 335072515,
+          "body_start": 335071962,
+          "title_tokens": 8,
+          "body_tokens": 553
+        },
+        {
+          "order_idx": 84755,
+          "orig_article_id": 103275,
+          "aligned_start": 338435973,
+          "aligned_end": 338437454,
+          "body_start": 338435993,
+          "title_tokens": 20,
+          "body_tokens": 1461
+        },
+        {
+          "order_idx": 87064,
+          "orig_article_id": 11342,
+          "aligned_start": 348799034,
+          "aligned_end": 348802321,
+          "body_start": 348799046,
+          "title_tokens": 12,
+          "body_tokens": 3275
+        },
+        {
+          "order_idx": 89991,
+          "orig_article_id": 87124,
+          "aligned_start": 366577769,
+          "aligned_end": 366580835,
+          "body_start": 366577779,
+          "title_tokens": 10,
+          "body_tokens": 3056
+        },
+        {
+          "order_idx": 92278,
+          "orig_article_id": 28329,
+          "aligned_start": 375696019,
+          "aligned_end": 375696263,
+          "body_start": 375696030,
+          "title_tokens": 11,
+          "body_tokens": 233
+        },
+        {
+          "order_idx": 94453,
+          "orig_article_id": 66199,
+          "aligned_start": 384315251,
+          "aligned_end": 384316817,
+          "body_start": 384315263,
+          "title_tokens": 12,
+          "body_tokens": 1554
+        },
+        {
+          "order_idx": 96894,
+          "orig_article_id": 19739,
+          "aligned_start": 393702439,
+          "aligned_end": 393730450,
+          "body_start": 393702453,
+          "title_tokens": 14,
+          "body_tokens": 27997
+        },
+        {
+          "order_idx": 98436,
+          "orig_article_id": 101674,
+          "aligned_start": 400619506,
+          "aligned_end": 400623248,
+          "body_start": 400619518,
+          "title_tokens": 12,
+          "body_tokens": 3730
+        },
+        {
+          "order_idx": 100909,
+          "orig_article_id": 9485,
+          "aligned_start": 408330466,
+          "aligned_end": 408331864,
+          "body_start": 408330475,
+          "title_tokens": 9,
+          "body_tokens": 1389
+        },
+        {
+          "order_idx": 101865,
+          "orig_article_id": 9290,
+          "aligned_start": 411197017,
+          "aligned_end": 411198833,
+          "body_start": 411197029,
+          "title_tokens": 12,
+          "body_tokens": 1804
+        },
+        {
+          "order_idx": 103655,
+          "orig_article_id": 12935,
+          "aligned_start": 418424705,
+          "aligned_end": 418426111,
+          "body_start": 418424719,
+          "title_tokens": 14,
+          "body_tokens": 1392
+        },
+        {
+          "order_idx": 104749,
+          "orig_article_id": 16015,
+          "aligned_start": 420267405,
+          "aligned_end": 420269033,
+          "body_start": 420267413,
+          "title_tokens": 8,
+          "body_tokens": 1620
+        },
+        {
+          "order_idx": 106347,
+          "orig_article_id": 50178,
+          "aligned_start": 423648605,
+          "aligned_end": 423649686,
+          "body_start": 423648627,
+          "title_tokens": 22,
+          "body_tokens": 1059
+        },
+        {
+          "order_idx": 107801,
+          "orig_article_id": 71675,
+          "aligned_start": 432780017,
+          "aligned_end": 432780499,
+          "body_start": 432780030,
+          "title_tokens": 13,
+          "body_tokens": 469
+        },
+        {
+          "order_idx": 113124,
+          "orig_article_id": 23288,
+          "aligned_start": 442051280,
+          "aligned_end": 442051415,
+          "body_start": 442051286,
+          "title_tokens": 6,
+          "body_tokens": 129
+        },
+        {
+          "order_idx": 115899,
+          "orig_article_id": 22915,
+          "aligned_start": 443831457,
+          "aligned_end": 443831800,
+          "body_start": 443831467,
+          "title_tokens": 10,
+          "body_tokens": 333
+        },
+        {
+          "order_idx": 117275,
+          "orig_article_id": 114758,
+          "aligned_start": 444336169,
+          "aligned_end": 444337163,
+          "body_start": 444336173,
+          "title_tokens": 4,
+          "body_tokens": 990
+        }
+      ]
+    },
+    "S2_medium": {
+      "weight": 0.23433193656322043,
+      "full_body_tokens": 103870983,
+      "dev_body_tokens": 351855,
+      "dev_aligned_tokens": 352897,
+      "n_articles": 93,
+      "spans": [
+        {
+          "order_idx": 2,
+          "orig_article_id": 53972,
+          "aligned_start": 712,
+          "aligned_end": 1191,
+          "body_start": 716,
+          "title_tokens": 4,
+          "body_tokens": 475
+        },
+        {
+          "order_idx": 2165,
+          "orig_article_id": 44839,
+          "aligned_start": 4621239,
+          "aligned_end": 4622396,
+          "body_start": 4621257,
+          "title_tokens": 18,
+          "body_tokens": 1139
+        },
+        {
+          "order_idx": 3110,
+          "orig_article_id": 56267,
+          "aligned_start": 8177246,
+          "aligned_end": 8182442,
+          "body_start": 8177257,
+          "title_tokens": 11,
+          "body_tokens": 5185
+        },
+        {
+          "order_idx": 3978,
+          "orig_article_id": 79121,
+          "aligned_start": 11529311,
+          "aligned_end": 11532201,
+          "body_start": 11529322,
+          "title_tokens": 11,
+          "body_tokens": 2879
+        },
+        {
+          "order_idx": 4782,
+          "orig_article_id": 56243,
+          "aligned_start": 15155163,
+          "aligned_end": 15160979,
+          "body_start": 15155170,
+          "title_tokens": 7,
+          "body_tokens": 5809
+        },
+        {
+          "order_idx": 5419,
+          "orig_article_id": 48414,
+          "aligned_start": 18669790,
+          "aligned_end": 18671171,
+          "body_start": 18669798,
+          "title_tokens": 8,
+          "body_tokens": 1373
+        },
+        {
+          "order_idx": 6027,
+          "orig_article_id": 9984,
+          "aligned_start": 21923852,
+          "aligned_end": 21925587,
+          "body_start": 21923869,
+          "title_tokens": 17,
+          "body_tokens": 1718
+        },
+        {
+          "order_idx": 6745,
+          "orig_article_id": 71583,
+          "aligned_start": 24690790,
+          "aligned_end": 24691813,
+          "body_start": 24690798,
+          "title_tokens": 8,
+          "body_tokens": 1015
+        },
+        {
+          "order_idx": 7314,
+          "orig_article_id": 48551,
+          "aligned_start": 26308005,
+          "aligned_end": 26311700,
+          "body_start": 26308020,
+          "title_tokens": 15,
+          "body_tokens": 3680
+        },
+        {
+          "order_idx": 8827,
+          "orig_article_id": 40780,
+          "aligned_start": 32565370,
+          "aligned_end": 32566775,
+          "body_start": 32565385,
+          "title_tokens": 15,
+          "body_tokens": 1390
+        },
+        {
+          "order_idx": 9407,
+          "orig_article_id": 39339,
+          "aligned_start": 34786067,
+          "aligned_end": 34787329,
+          "body_start": 34786076,
+          "title_tokens": 9,
+          "body_tokens": 1253
+        },
+        {
+          "order_idx": 10421,
+          "orig_article_id": 6470,
+          "aligned_start": 38356877,
+          "aligned_end": 38358534,
+          "body_start": 38356892,
+          "title_tokens": 15,
+          "body_tokens": 1642
+        },
+        {
+          "order_idx": 11439,
+          "orig_article_id": 13581,
+          "aligned_start": 41030858,
+          "aligned_end": 41033408,
+          "body_start": 41030868,
+          "title_tokens": 10,
+          "body_tokens": 2540
+        },
+        {
+          "order_idx": 12319,
+          "orig_article_id": 7870,
+          "aligned_start": 43919211,
+          "aligned_end": 43921783,
+          "body_start": 43919220,
+          "title_tokens": 9,
+          "body_tokens": 2563
+        },
+        {
+          "order_idx": 14357,
+          "orig_article_id": 59832,
+          "aligned_start": 50737098,
+          "aligned_end": 50740110,
+          "body_start": 50737114,
+          "title_tokens": 16,
+          "body_tokens": 2996
+        },
+        {
+          "order_idx": 15842,
+          "orig_article_id": 61042,
+          "aligned_start": 56771488,
+          "aligned_end": 56779651,
+          "body_start": 56771492,
+          "title_tokens": 4,
+          "body_tokens": 8159
+        },
+        {
+          "order_idx": 17494,
+          "orig_article_id": 76372,
+          "aligned_start": 62373341,
+          "aligned_end": 62377794,
+          "body_start": 62373346,
+          "title_tokens": 5,
+          "body_tokens": 4448
+        },
+        {
+          "order_idx": 18694,
+          "orig_article_id": 64939,
+          "aligned_start": 66449168,
+          "aligned_end": 66458690,
+          "body_start": 66449172,
+          "title_tokens": 4,
+          "body_tokens": 9518
+        },
+        {
+          "order_idx": 20666,
+          "orig_article_id": 74518,
+          "aligned_start": 74162561,
+          "aligned_end": 74164065,
+          "body_start": 74162573,
+          "title_tokens": 12,
+          "body_tokens": 1492
+        },
+        {
+          "order_idx": 21796,
+          "orig_article_id": 98783,
+          "aligned_start": 79232545,
+          "aligned_end": 79244239,
+          "body_start": 79232548,
+          "title_tokens": 3,
+          "body_tokens": 11691
+        },
+        {
+          "order_idx": 22841,
+          "orig_article_id": 64374,
+          "aligned_start": 82518837,
+          "aligned_end": 82528351,
+          "body_start": 82518844,
+          "title_tokens": 7,
+          "body_tokens": 9507
+        },
+        {
+          "order_idx": 23947,
+          "orig_article_id": 46370,
+          "aligned_start": 87115889,
+          "aligned_end": 87117756,
+          "body_start": 87115903,
+          "title_tokens": 14,
+          "body_tokens": 1853
+        },
+        {
+          "order_idx": 24463,
+          "orig_article_id": 102427,
+          "aligned_start": 89324831,
+          "aligned_end": 89327863,
+          "body_start": 89324837,
+          "title_tokens": 6,
+          "body_tokens": 3026
+        },
+        {
+          "order_idx": 25023,
+          "orig_article_id": 71459,
+          "aligned_start": 91765575,
+          "aligned_end": 91779499,
+          "body_start": 91765582,
+          "title_tokens": 7,
+          "body_tokens": 13917
+        },
+        {
+          "order_idx": 25741,
+          "orig_article_id": 100448,
+          "aligned_start": 94415411,
+          "aligned_end": 94420565,
+          "body_start": 94415420,
+          "title_tokens": 9,
+          "body_tokens": 5145
+        },
+        {
+          "order_idx": 27488,
+          "orig_article_id": 3115,
+          "aligned_start": 99339552,
+          "aligned_end": 99340013,
+          "body_start": 99339559,
+          "title_tokens": 7,
+          "body_tokens": 454
+        },
+        {
+          "order_idx": 28877,
+          "orig_article_id": 95069,
+          "aligned_start": 102705445,
+          "aligned_end": 102705917,
+          "body_start": 102705460,
+          "title_tokens": 15,
+          "body_tokens": 457
+        },
+        {
+          "order_idx": 31137,
+          "orig_article_id": 88912,
+          "aligned_start": 111085866,
+          "aligned_end": 111095398,
+          "body_start": 111085881,
+          "title_tokens": 15,
+          "body_tokens": 9517
+        },
+        {
+          "order_idx": 32391,
+          "orig_article_id": 53990,
+          "aligned_start": 115385036,
+          "aligned_end": 115396956,
+          "body_start": 115385040,
+          "title_tokens": 4,
+          "body_tokens": 11916
+        },
+        {
+          "order_idx": 34643,
+          "orig_article_id": 115981,
+          "aligned_start": 120138341,
+          "aligned_end": 120138787,
+          "body_start": 120138346,
+          "title_tokens": 5,
+          "body_tokens": 441
+        },
+        {
+          "order_idx": 36174,
+          "orig_article_id": 5362,
+          "aligned_start": 125861884,
+          "aligned_end": 125865387,
+          "body_start": 125861893,
+          "title_tokens": 9,
+          "body_tokens": 3494
+        },
+        {
+          "order_idx": 37241,
+          "orig_article_id": 91560,
+          "aligned_start": 131718238,
+          "aligned_end": 131718976,
+          "body_start": 131718252,
+          "title_tokens": 14,
+          "body_tokens": 724
+        },
+        {
+          "order_idx": 38232,
+          "orig_article_id": 100135,
+          "aligned_start": 138604616,
+          "aligned_end": 138619642,
+          "body_start": 138604624,
+          "title_tokens": 8,
+          "body_tokens": 15018
+        },
+        {
+          "order_idx": 39426,
+          "orig_article_id": 44862,
+          "aligned_start": 144702209,
+          "aligned_end": 144703608,
+          "body_start": 144702223,
+          "title_tokens": 14,
+          "body_tokens": 1385
+        },
+        {
+          "order_idx": 40857,
+          "orig_article_id": 46207,
+          "aligned_start": 153213536,
+          "aligned_end": 153214663,
+          "body_start": 153213544,
+          "title_tokens": 8,
+          "body_tokens": 1119
+        },
+        {
+          "order_idx": 41493,
+          "orig_article_id": 4935,
+          "aligned_start": 155620229,
+          "aligned_end": 155622915,
+          "body_start": 155620244,
+          "title_tokens": 15,
+          "body_tokens": 2671
+        },
+        {
+          "order_idx": 42055,
+          "orig_article_id": 50976,
+          "aligned_start": 157696785,
+          "aligned_end": 157698808,
+          "body_start": 157696793,
+          "title_tokens": 8,
+          "body_tokens": 2015
+        },
+        {
+          "order_idx": 42610,
+          "orig_article_id": 44427,
+          "aligned_start": 159782699,
+          "aligned_end": 159785679,
+          "body_start": 159782713,
+          "title_tokens": 14,
+          "body_tokens": 2966
+        },
+        {
+          "order_idx": 43500,
+          "orig_article_id": 42465,
+          "aligned_start": 162557187,
+          "aligned_end": 162561532,
+          "body_start": 162557199,
+          "title_tokens": 12,
+          "body_tokens": 4333
+        },
+        {
+          "order_idx": 44232,
+          "orig_article_id": 5594,
+          "aligned_start": 165412986,
+          "aligned_end": 165415278,
+          "body_start": 165412995,
+          "title_tokens": 9,
+          "body_tokens": 2283
+        },
+        {
+          "order_idx": 45334,
+          "orig_article_id": 96844,
+          "aligned_start": 170195442,
+          "aligned_end": 170197238,
+          "body_start": 170195452,
+          "title_tokens": 10,
+          "body_tokens": 1786
+        },
+        {
+          "order_idx": 46282,
+          "orig_article_id": 46017,
+          "aligned_start": 174179435,
+          "aligned_end": 174181101,
+          "body_start": 174179443,
+          "title_tokens": 8,
+          "body_tokens": 1658
+        },
+        {
+          "order_idx": 47259,
+          "orig_article_id": 117020,
+          "aligned_start": 177996743,
+          "aligned_end": 177997709,
+          "body_start": 177996753,
+          "title_tokens": 10,
+          "body_tokens": 956
+        },
+        {
+          "order_idx": 48123,
+          "orig_article_id": 43399,
+          "aligned_start": 180812948,
+          "aligned_end": 180814067,
+          "body_start": 180812963,
+          "title_tokens": 15,
+          "body_tokens": 1104
+        },
+        {
+          "order_idx": 48988,
+          "orig_article_id": 37542,
+          "aligned_start": 184069031,
+          "aligned_end": 184077701,
+          "body_start": 184069043,
+          "title_tokens": 12,
+          "body_tokens": 8658
+        },
+        {
+          "order_idx": 50613,
+          "orig_article_id": 81906,
+          "aligned_start": 189612753,
+          "aligned_end": 189627234,
+          "body_start": 189612757,
+          "title_tokens": 4,
+          "body_tokens": 14477
+        },
+        {
+          "order_idx": 54418,
+          "orig_article_id": 87767,
+          "aligned_start": 206463459,
+          "aligned_end": 206464432,
+          "body_start": 206463466,
+          "title_tokens": 7,
+          "body_tokens": 966
+        },
+        {
+          "order_idx": 57340,
+          "orig_article_id": 55912,
+          "aligned_start": 216944813,
+          "aligned_end": 216946486,
+          "body_start": 216944827,
+          "title_tokens": 14,
+          "body_tokens": 1659
+        },
+        {
+          "order_idx": 58502,
+          "orig_article_id": 36486,
+          "aligned_start": 221003429,
+          "aligned_end": 221004120,
+          "body_start": 221003442,
+          "title_tokens": 13,
+          "body_tokens": 678
+        },
+        {
+          "order_idx": 59590,
+          "orig_article_id": 27516,
+          "aligned_start": 225218651,
+          "aligned_end": 225218940,
+          "body_start": 225218663,
+          "title_tokens": 12,
+          "body_tokens": 277
+        },
+        {
+          "order_idx": 60417,
+          "orig_article_id": 86173,
+          "aligned_start": 227914221,
+          "aligned_end": 227914935,
+          "body_start": 227914238,
+          "title_tokens": 17,
+          "body_tokens": 697
+        },
+        {
+          "order_idx": 61601,
+          "orig_article_id": 28517,
+          "aligned_start": 233095036,
+          "aligned_end": 233095356,
+          "body_start": 233095055,
+          "title_tokens": 19,
+          "body_tokens": 301
+        },
+        {
+          "order_idx": 63686,
+          "orig_article_id": 31863,
+          "aligned_start": 245970666,
+          "aligned_end": 245971075,
+          "body_start": 245970673,
+          "title_tokens": 7,
+          "body_tokens": 402
+        },
+        {
+          "order_idx": 65300,
+          "orig_article_id": 71350,
+          "aligned_start": 252356163,
+          "aligned_end": 252356632,
+          "body_start": 252356169,
+          "title_tokens": 6,
+          "body_tokens": 463
+        },
+        {
+          "order_idx": 66502,
+          "orig_article_id": 32544,
+          "aligned_start": 255289914,
+          "aligned_end": 255290089,
+          "body_start": 255289927,
+          "title_tokens": 13,
+          "body_tokens": 162
+        },
+        {
+          "order_idx": 67346,
+          "orig_article_id": 98135,
+          "aligned_start": 256486318,
+          "aligned_end": 256487019,
+          "body_start": 256486324,
+          "title_tokens": 6,
+          "body_tokens": 695
+        },
+        {
+          "order_idx": 68513,
+          "orig_article_id": 19251,
+          "aligned_start": 260413416,
+          "aligned_end": 260417247,
+          "body_start": 260413434,
+          "title_tokens": 18,
+          "body_tokens": 3813
+        },
+        {
+          "order_idx": 70451,
+          "orig_article_id": 40427,
+          "aligned_start": 268974972,
+          "aligned_end": 268977447,
+          "body_start": 268974986,
+          "title_tokens": 14,
+          "body_tokens": 2461
+        },
+        {
+          "order_idx": 71421,
+          "orig_article_id": 70820,
+          "aligned_start": 273581215,
+          "aligned_end": 273581616,
+          "body_start": 273581222,
+          "title_tokens": 7,
+          "body_tokens": 394
+        },
+        {
+          "order_idx": 73192,
+          "orig_article_id": 69557,
+          "aligned_start": 283739812,
+          "aligned_end": 283741562,
+          "body_start": 283739833,
+          "title_tokens": 21,
+          "body_tokens": 1729
+        },
+        {
+          "order_idx": 73996,
+          "orig_article_id": 3904,
+          "aligned_start": 287534277,
+          "aligned_end": 287537513,
+          "body_start": 287534288,
+          "title_tokens": 11,
+          "body_tokens": 3225
+        },
+        {
+          "order_idx": 74878,
+          "orig_article_id": 81542,
+          "aligned_start": 292416919,
+          "aligned_end": 292418077,
+          "body_start": 292416938,
+          "title_tokens": 19,
+          "body_tokens": 1139
+        },
+        {
+          "order_idx": 76073,
+          "orig_article_id": 111139,
+          "aligned_start": 299006364,
+          "aligned_end": 299006693,
+          "body_start": 299006373,
+          "title_tokens": 9,
+          "body_tokens": 320
+        },
+        {
+          "order_idx": 77219,
+          "orig_article_id": 73622,
+          "aligned_start": 305452605,
+          "aligned_end": 305454551,
+          "body_start": 305452616,
+          "title_tokens": 11,
+          "body_tokens": 1935
+        },
+        {
+          "order_idx": 77982,
+          "orig_article_id": 10940,
+          "aligned_start": 309128688,
+          "aligned_end": 309131586,
+          "body_start": 309128701,
+          "title_tokens": 13,
+          "body_tokens": 2885
+        },
+        {
+          "order_idx": 78745,
+          "orig_article_id": 46605,
+          "aligned_start": 313069182,
+          "aligned_end": 313070232,
+          "body_start": 313069198,
+          "title_tokens": 16,
+          "body_tokens": 1034
+        },
+        {
+          "order_idx": 79511,
+          "orig_article_id": 16154,
+          "aligned_start": 317405941,
+          "aligned_end": 317408160,
+          "body_start": 317405959,
+          "title_tokens": 18,
+          "body_tokens": 2201
+        },
+        {
+          "order_idx": 80385,
+          "orig_article_id": 685,
+          "aligned_start": 321497331,
+          "aligned_end": 321498216,
+          "body_start": 321497346,
+          "title_tokens": 15,
+          "body_tokens": 870
+        },
+        {
+          "order_idx": 81069,
+          "orig_article_id": 40274,
+          "aligned_start": 324226946,
+          "aligned_end": 324232818,
+          "body_start": 324226970,
+          "title_tokens": 24,
+          "body_tokens": 5848
+        },
+        {
+          "order_idx": 81812,
+          "orig_article_id": 38232,
+          "aligned_start": 327497364,
+          "aligned_end": 327498523,
+          "body_start": 327497380,
+          "title_tokens": 16,
+          "body_tokens": 1143
+        },
+        {
+          "order_idx": 82438,
+          "orig_article_id": 36611,
+          "aligned_start": 329890873,
+          "aligned_end": 329894754,
+          "body_start": 329890885,
+          "title_tokens": 12,
+          "body_tokens": 3869
+        },
+        {
+          "order_idx": 83083,
+          "orig_article_id": 19769,
+          "aligned_start": 332162516,
+          "aligned_end": 332169252,
+          "body_start": 332162541,
+          "title_tokens": 25,
+          "body_tokens": 6711
+        },
+        {
+          "order_idx": 83762,
+          "orig_article_id": 17009,
+          "aligned_start": 334655330,
+          "aligned_end": 334658291,
+          "body_start": 334655338,
+          "title_tokens": 8,
+          "body_tokens": 2953
+        },
+        {
+          "order_idx": 84742,
+          "orig_article_id": 103324,
+          "aligned_start": 338414492,
+          "aligned_end": 338415629,
+          "body_start": 338414500,
+          "title_tokens": 8,
+          "body_tokens": 1129
+        },
+        {
+          "order_idx": 85787,
+          "orig_article_id": 96393,
+          "aligned_start": 341887769,
+          "aligned_end": 341888744,
+          "body_start": 341887777,
+          "title_tokens": 8,
+          "body_tokens": 967
+        },
+        {
+          "order_idx": 86622,
+          "orig_article_id": 66301,
+          "aligned_start": 346403375,
+          "aligned_end": 346408971,
+          "body_start": 346403381,
+          "title_tokens": 6,
+          "body_tokens": 5590
+        },
+        {
+          "order_idx": 87723,
+          "orig_article_id": 1468,
+          "aligned_start": 353274544,
+          "aligned_end": 353287619,
+          "body_start": 353274550,
+          "title_tokens": 6,
+          "body_tokens": 13069
+        },
+        {
+          "order_idx": 88951,
+          "orig_article_id": 114158,
+          "aligned_start": 361702505,
+          "aligned_end": 361709747,
+          "body_start": 361702514,
+          "title_tokens": 9,
+          "body_tokens": 7233
+        },
+        {
+          "order_idx": 89823,
+          "orig_article_id": 114139,
+          "aligned_start": 365671751,
+          "aligned_end": 365675740,
+          "body_start": 365671761,
+          "title_tokens": 10,
+          "body_tokens": 3979
+        },
+        {
+          "order_idx": 90700,
+          "orig_article_id": 99556,
+          "aligned_start": 369444176,
+          "aligned_end": 369448098,
+          "body_start": 369444186,
+          "title_tokens": 10,
+          "body_tokens": 3912
+        },
+        {
+          "order_idx": 91777,
+          "orig_article_id": 77582,
+          "aligned_start": 375088545,
+          "aligned_end": 375089516,
+          "body_start": 375088555,
+          "title_tokens": 10,
+          "body_tokens": 961
+        },
+        {
+          "order_idx": 92716,
+          "orig_article_id": 66329,
+          "aligned_start": 377151281,
+          "aligned_end": 377158597,
+          "body_start": 377151291,
+          "title_tokens": 10,
+          "body_tokens": 7306
+        },
+        {
+          "order_idx": 93882,
+          "orig_article_id": 66715,
+          "aligned_start": 381905139,
+          "aligned_end": 381905774,
+          "body_start": 381905149,
+          "title_tokens": 10,
+          "body_tokens": 625
+        },
+        {
+          "order_idx": 94592,
+          "orig_article_id": 19738,
+          "aligned_start": 384732585,
+          "aligned_end": 384738488,
+          "body_start": 384732600,
+          "title_tokens": 15,
+          "body_tokens": 5888
+        },
+        {
+          "order_idx": 95399,
+          "orig_article_id": 92721,
+          "aligned_start": 387851796,
+          "aligned_end": 387852971,
+          "body_start": 387851811,
+          "title_tokens": 15,
+          "body_tokens": 1160
+        },
+        {
+          "order_idx": 96324,
+          "orig_article_id": 60220,
+          "aligned_start": 391203700,
+          "aligned_end": 391206187,
+          "body_start": 391203713,
+          "title_tokens": 13,
+          "body_tokens": 2474
+        },
+        {
+          "order_idx": 97079,
+          "orig_article_id": 17587,
+          "aligned_start": 394595849,
+          "aligned_end": 394639670,
+          "body_start": 394595857,
+          "title_tokens": 8,
+          "body_tokens": 43813
+        },
+        {
+          "order_idx": 97951,
+          "orig_article_id": 33530,
+          "aligned_start": 398123896,
+          "aligned_end": 398124329,
+          "body_start": 398123908,
+          "title_tokens": 12,
+          "body_tokens": 421
+        },
+        {
+          "order_idx": 99140,
+          "orig_article_id": 10293,
+          "aligned_start": 403279536,
+          "aligned_end": 403283484,
+          "body_start": 403279540,
+          "title_tokens": 4,
+          "body_tokens": 3944
+        },
+        {
+          "order_idx": 99948,
+          "orig_article_id": 62826,
+          "aligned_start": 405120046,
+          "aligned_end": 405121918,
+          "body_start": 405120059,
+          "title_tokens": 13,
+          "body_tokens": 1859
+        },
+        {
+          "order_idx": 100640,
+          "orig_article_id": 113172,
+          "aligned_start": 407606479,
+          "aligned_end": 407607846,
+          "body_start": 407606490,
+          "title_tokens": 11,
+          "body_tokens": 1356
+        },
+        {
+          "order_idx": 101621,
+          "orig_article_id": 9581,
+          "aligned_start": 410279427,
+          "aligned_end": 410283242,
+          "body_start": 410279448,
+          "title_tokens": 21,
+          "body_tokens": 3794
+        },
+        {
+          "order_idx": 102462,
+          "orig_article_id": 15964,
+          "aligned_start": 413549461,
+          "aligned_end": 413551173,
+          "body_start": 413549473,
+          "title_tokens": 12,
+          "body_tokens": 1700
+        }
+      ]
+    },
+    "S3_hard": {
+      "weight": 0.49003842075666343,
+      "full_body_tokens": 217216540,
+      "dev_body_tokens": 739874,
+      "dev_aligned_tokens": 741303,
+      "n_articles": 144,
+      "spans": [
+        {
+          "order_idx": 13,
+          "orig_article_id": 53903,
+          "aligned_start": 5807,
+          "aligned_end": 6783,
+          "body_start": 5811,
+          "title_tokens": 4,
+          "body_tokens": 972
+        },
+        {
+          "order_idx": 2443,
+          "orig_article_id": 56040,
+          "aligned_start": 5717799,
+          "aligned_end": 5730133,
+          "body_start": 5717808,
+          "title_tokens": 9,
+          "body_tokens": 12325
+        },
+        {
+          "order_idx": 3501,
+          "orig_article_id": 56218,
+          "aligned_start": 9245321,
+          "aligned_end": 9246572,
+          "body_start": 9245329,
+          "title_tokens": 8,
+          "body_tokens": 1243
+        },
+        {
+          "order_idx": 4110,
+          "orig_article_id": 47966,
+          "aligned_start": 12083424,
+          "aligned_end": 12085722,
+          "body_start": 12083433,
+          "title_tokens": 9,
+          "body_tokens": 2289
+        },
+        {
+          "order_idx": 5082,
+          "orig_article_id": 47492,
+          "aligned_start": 16992964,
+          "aligned_end": 16995346,
+          "body_start": 16992973,
+          "title_tokens": 9,
+          "body_tokens": 2373
+        },
+        {
+          "order_idx": 6238,
+          "orig_article_id": 82524,
+          "aligned_start": 23033778,
+          "aligned_end": 23044454,
+          "body_start": 23033791,
+          "title_tokens": 13,
+          "body_tokens": 10663
+        },
+        {
+          "order_idx": 6963,
+          "orig_article_id": 42527,
+          "aligned_start": 25274397,
+          "aligned_end": 25277706,
+          "body_start": 25274405,
+          "title_tokens": 8,
+          "body_tokens": 3301
+        },
+        {
+          "order_idx": 7656,
+          "orig_article_id": 79365,
+          "aligned_start": 27881280,
+          "aligned_end": 27895878,
+          "body_start": 27881286,
+          "title_tokens": 6,
+          "body_tokens": 14592
+        },
+        {
+          "order_idx": 8176,
+          "orig_article_id": 68618,
+          "aligned_start": 29979276,
+          "aligned_end": 29982861,
+          "body_start": 29979281,
+          "title_tokens": 5,
+          "body_tokens": 3580
+        },
+        {
+          "order_idx": 8668,
+          "orig_article_id": 47519,
+          "aligned_start": 31882275,
+          "aligned_end": 31883407,
+          "body_start": 31882283,
+          "title_tokens": 8,
+          "body_tokens": 1124
+        },
+        {
+          "order_idx": 9478,
+          "orig_article_id": 72965,
+          "aligned_start": 35014636,
+          "aligned_end": 35017240,
+          "body_start": 35014640,
+          "title_tokens": 4,
+          "body_tokens": 2600
+        },
+        {
+          "order_idx": 10354,
+          "orig_article_id": 7426,
+          "aligned_start": 38144239,
+          "aligned_end": 38158316,
+          "body_start": 38144247,
+          "title_tokens": 8,
+          "body_tokens": 14069
+        },
+        {
+          "order_idx": 11088,
+          "orig_article_id": 19687,
+          "aligned_start": 40343918,
+          "aligned_end": 40345440,
+          "body_start": 40343941,
+          "title_tokens": 23,
+          "body_tokens": 1499
+        },
+        {
+          "order_idx": 12180,
+          "orig_article_id": 13764,
+          "aligned_start": 43445859,
+          "aligned_end": 43450398,
+          "body_start": 43445869,
+          "title_tokens": 10,
+          "body_tokens": 4529
+        },
+        {
+          "order_idx": 12724,
+          "orig_article_id": 86728,
+          "aligned_start": 45211297,
+          "aligned_end": 45214094,
+          "body_start": 45211308,
+          "title_tokens": 11,
+          "body_tokens": 2786
+        },
+        {
+          "order_idx": 13148,
+          "orig_article_id": 72120,
+          "aligned_start": 46449460,
+          "aligned_end": 46450665,
+          "body_start": 46449464,
+          "title_tokens": 4,
+          "body_tokens": 1201
+        },
+        {
+          "order_idx": 13599,
+          "orig_article_id": 11989,
+          "aligned_start": 47700322,
+          "aligned_end": 47707864,
+          "body_start": 47700330,
+          "title_tokens": 8,
+          "body_tokens": 7534
+        },
+        {
+          "order_idx": 14291,
+          "orig_article_id": 88478,
+          "aligned_start": 50438311,
+          "aligned_end": 50445062,
+          "body_start": 50438315,
+          "title_tokens": 4,
+          "body_tokens": 6747
+        },
+        {
+          "order_idx": 14755,
+          "orig_article_id": 54026,
+          "aligned_start": 52383260,
+          "aligned_end": 52389040,
+          "body_start": 52383267,
+          "title_tokens": 7,
+          "body_tokens": 5773
+        },
+        {
+          "order_idx": 15255,
+          "orig_article_id": 90931,
+          "aligned_start": 54417258,
+          "aligned_end": 54419178,
+          "body_start": 54417268,
+          "title_tokens": 10,
+          "body_tokens": 1910
+        },
+        {
+          "order_idx": 15691,
+          "orig_article_id": 88222,
+          "aligned_start": 56064634,
+          "aligned_end": 56071497,
+          "body_start": 56064638,
+          "title_tokens": 4,
+          "body_tokens": 6859
+        },
+        {
+          "order_idx": 16275,
+          "orig_article_id": 38734,
+          "aligned_start": 58189327,
+          "aligned_end": 58194987,
+          "body_start": 58189340,
+          "title_tokens": 13,
+          "body_tokens": 5647
+        },
+        {
+          "order_idx": 16731,
+          "orig_article_id": 73709,
+          "aligned_start": 59757664,
+          "aligned_end": 59758976,
+          "body_start": 59757671,
+          "title_tokens": 7,
+          "body_tokens": 1305
+        },
+        {
+          "order_idx": 17263,
+          "orig_article_id": 8719,
+          "aligned_start": 61470886,
+          "aligned_end": 61477120,
+          "body_start": 61470898,
+          "title_tokens": 12,
+          "body_tokens": 6222
+        },
+        {
+          "order_idx": 17985,
+          "orig_article_id": 111072,
+          "aligned_start": 64127809,
+          "aligned_end": 64128724,
+          "body_start": 64127813,
+          "title_tokens": 4,
+          "body_tokens": 911
+        },
+        {
+          "order_idx": 18587,
+          "orig_article_id": 91257,
+          "aligned_start": 65795490,
+          "aligned_end": 65796090,
+          "body_start": 65795497,
+          "title_tokens": 7,
+          "body_tokens": 593
+        },
+        {
+          "order_idx": 19363,
+          "orig_article_id": 67796,
+          "aligned_start": 69086257,
+          "aligned_end": 69088881,
+          "body_start": 69086277,
+          "title_tokens": 20,
+          "body_tokens": 2604
+        },
+        {
+          "order_idx": 19921,
+          "orig_article_id": 77699,
+          "aligned_start": 71294803,
+          "aligned_end": 71296486,
+          "body_start": 71294814,
+          "title_tokens": 11,
+          "body_tokens": 1672
+        },
+        {
+          "order_idx": 20495,
+          "orig_article_id": 37439,
+          "aligned_start": 73419318,
+          "aligned_end": 73420984,
+          "body_start": 73419327,
+          "title_tokens": 9,
+          "body_tokens": 1657
+        },
+        {
+          "order_idx": 21025,
+          "orig_article_id": 101450,
+          "aligned_start": 75527802,
+          "aligned_end": 75529768,
+          "body_start": 75527813,
+          "title_tokens": 11,
+          "body_tokens": 1955
+        },
+        {
+          "order_idx": 21537,
+          "orig_article_id": 78846,
+          "aligned_start": 77903793,
+          "aligned_end": 77905289,
+          "body_start": 77903799,
+          "title_tokens": 6,
+          "body_tokens": 1490
+        },
+        {
+          "order_idx": 22315,
+          "orig_article_id": 95468,
+          "aligned_start": 80576537,
+          "aligned_end": 80585989,
+          "body_start": 80576551,
+          "title_tokens": 14,
+          "body_tokens": 9438
+        },
+        {
+          "order_idx": 22970,
+          "orig_article_id": 64029,
+          "aligned_start": 83156443,
+          "aligned_end": 83158990,
+          "body_start": 83156451,
+          "title_tokens": 8,
+          "body_tokens": 2539
+        },
+        {
+          "order_idx": 23530,
+          "orig_article_id": 74761,
+          "aligned_start": 85147732,
+          "aligned_end": 85149417,
+          "body_start": 85147737,
+          "title_tokens": 5,
+          "body_tokens": 1680
+        },
+        {
+          "order_idx": 24729,
+          "orig_article_id": 85043,
+          "aligned_start": 90468933,
+          "aligned_end": 90473671,
+          "body_start": 90468939,
+          "title_tokens": 6,
+          "body_tokens": 4732
+        },
+        {
+          "order_idx": 25878,
+          "orig_article_id": 107084,
+          "aligned_start": 94930646,
+          "aligned_end": 94934252,
+          "body_start": 94930653,
+          "title_tokens": 7,
+          "body_tokens": 3599
+        },
+        {
+          "order_idx": 26772,
+          "orig_article_id": 81060,
+          "aligned_start": 97367770,
+          "aligned_end": 97368121,
+          "body_start": 97367785,
+          "title_tokens": 15,
+          "body_tokens": 336
+        },
+        {
+          "order_idx": 27399,
+          "orig_article_id": 3314,
+          "aligned_start": 99217279,
+          "aligned_end": 99217543,
+          "body_start": 99217285,
+          "title_tokens": 6,
+          "body_tokens": 258
+        },
+        {
+          "order_idx": 28092,
+          "orig_article_id": 31901,
+          "aligned_start": 100902154,
+          "aligned_end": 100902416,
+          "body_start": 100902163,
+          "title_tokens": 9,
+          "body_tokens": 253
+        },
+        {
+          "order_idx": 28725,
+          "orig_article_id": 1837,
+          "aligned_start": 102122725,
+          "aligned_end": 102124077,
+          "body_start": 102122731,
+          "title_tokens": 6,
+          "body_tokens": 1346
+        },
+        {
+          "order_idx": 29272,
+          "orig_article_id": 3348,
+          "aligned_start": 104125766,
+          "aligned_end": 104126301,
+          "body_start": 104125791,
+          "title_tokens": 25,
+          "body_tokens": 510
+        },
+        {
+          "order_idx": 29843,
+          "orig_article_id": 84408,
+          "aligned_start": 106182381,
+          "aligned_end": 106183259,
+          "body_start": 106182389,
+          "title_tokens": 8,
+          "body_tokens": 870
+        },
+        {
+          "order_idx": 30298,
+          "orig_article_id": 113973,
+          "aligned_start": 108182646,
+          "aligned_end": 108185695,
+          "body_start": 108182649,
+          "title_tokens": 3,
+          "body_tokens": 3046
+        },
+        {
+          "order_idx": 30859,
+          "orig_article_id": 100615,
+          "aligned_start": 109994959,
+          "aligned_end": 109999338,
+          "body_start": 109994966,
+          "title_tokens": 7,
+          "body_tokens": 4372
+        },
+        {
+          "order_idx": 31350,
+          "orig_article_id": 47095,
+          "aligned_start": 111744586,
+          "aligned_end": 111745599,
+          "body_start": 111744600,
+          "title_tokens": 14,
+          "body_tokens": 999
+        },
+        {
+          "order_idx": 31807,
+          "orig_article_id": 12147,
+          "aligned_start": 113346169,
+          "aligned_end": 113356511,
+          "body_start": 113346181,
+          "title_tokens": 12,
+          "body_tokens": 10330
+        },
+        {
+          "order_idx": 32297,
+          "orig_article_id": 4645,
+          "aligned_start": 115118728,
+          "aligned_end": 115135657,
+          "body_start": 115118735,
+          "title_tokens": 7,
+          "body_tokens": 16922
+        },
+        {
+          "order_idx": 32859,
+          "orig_article_id": 10296,
+          "aligned_start": 117005712,
+          "aligned_end": 117007862,
+          "body_start": 117005720,
+          "title_tokens": 8,
+          "body_tokens": 2142
+        },
+        {
+          "order_idx": 33437,
+          "orig_article_id": 52060,
+          "aligned_start": 118809896,
+          "aligned_end": 118815975,
+          "body_start": 118809911,
+          "title_tokens": 15,
+          "body_tokens": 6064
+        },
+        {
+          "order_idx": 34134,
+          "orig_article_id": 114922,
+          "aligned_start": 119803480,
+          "aligned_end": 119803861,
+          "body_start": 119803485,
+          "title_tokens": 5,
+          "body_tokens": 376
+        },
+        {
+          "order_idx": 34691,
+          "orig_article_id": 33527,
+          "aligned_start": 120164042,
+          "aligned_end": 120164263,
+          "body_start": 120164047,
+          "title_tokens": 5,
+          "body_tokens": 216
+        },
+        {
+          "order_idx": 35408,
+          "orig_article_id": 110148,
+          "aligned_start": 122127320,
+          "aligned_end": 122136954,
+          "body_start": 122127331,
+          "title_tokens": 11,
+          "body_tokens": 9623
+        },
+        {
+          "order_idx": 36113,
+          "orig_article_id": 58285,
+          "aligned_start": 125515237,
+          "aligned_end": 125519894,
+          "body_start": 125515244,
+          "title_tokens": 7,
+          "body_tokens": 4650
+        },
+        {
+          "order_idx": 36605,
+          "orig_article_id": 51461,
+          "aligned_start": 129003011,
+          "aligned_end": 129003509,
+          "body_start": 129003019,
+          "title_tokens": 8,
+          "body_tokens": 490
+        },
+        {
+          "order_idx": 37186,
+          "orig_article_id": 91564,
+          "aligned_start": 131629203,
+          "aligned_end": 131629925,
+          "body_start": 131629217,
+          "title_tokens": 14,
+          "body_tokens": 708
+        },
+        {
+          "order_idx": 37793,
+          "orig_article_id": 76921,
+          "aligned_start": 135357150,
+          "aligned_end": 135359036,
+          "body_start": 135357163,
+          "title_tokens": 13,
+          "body_tokens": 1873
+        },
+        {
+          "order_idx": 38276,
+          "orig_article_id": 77074,
+          "aligned_start": 138894712,
+          "aligned_end": 138906747,
+          "body_start": 138894721,
+          "title_tokens": 9,
+          "body_tokens": 12026
+        },
+        {
+          "order_idx": 38701,
+          "orig_article_id": 48113,
+          "aligned_start": 141993701,
+          "aligned_end": 141996257,
+          "body_start": 141993710,
+          "title_tokens": 9,
+          "body_tokens": 2547
+        },
+        {
+          "order_idx": 39294,
+          "orig_article_id": 114521,
+          "aligned_start": 143970834,
+          "aligned_end": 143971236,
+          "body_start": 143970855,
+          "title_tokens": 21,
+          "body_tokens": 381
+        },
+        {
+          "order_idx": 39743,
+          "orig_article_id": 45211,
+          "aligned_start": 146716608,
+          "aligned_end": 146718589,
+          "body_start": 146716619,
+          "title_tokens": 11,
+          "body_tokens": 1970
+        },
+        {
+          "order_idx": 40182,
+          "orig_article_id": 67812,
+          "aligned_start": 149017266,
+          "aligned_end": 149021188,
+          "body_start": 149017287,
+          "title_tokens": 21,
+          "body_tokens": 3901
+        },
+        {
+          "order_idx": 40649,
+          "orig_article_id": 105353,
+          "aligned_start": 152240008,
+          "aligned_end": 152241277,
+          "body_start": 152240015,
+          "title_tokens": 7,
+          "body_tokens": 1262
+        },
+        {
+          "order_idx": 41306,
+          "orig_article_id": 54452,
+          "aligned_start": 154915744,
+          "aligned_end": 154916958,
+          "body_start": 154915754,
+          "title_tokens": 10,
+          "body_tokens": 1204
+        },
+        {
+          "order_idx": 43055,
+          "orig_article_id": 62623,
+          "aligned_start": 161340903,
+          "aligned_end": 161342856,
+          "body_start": 161340912,
+          "title_tokens": 9,
+          "body_tokens": 1944
+        },
+        {
+          "order_idx": 44281,
+          "orig_article_id": 5733,
+          "aligned_start": 165642092,
+          "aligned_end": 165645281,
+          "body_start": 165642099,
+          "title_tokens": 7,
+          "body_tokens": 3182
+        },
+        {
+          "order_idx": 44802,
+          "orig_article_id": 45734,
+          "aligned_start": 168346456,
+          "aligned_end": 168348713,
+          "body_start": 168346469,
+          "title_tokens": 13,
+          "body_tokens": 2244
+        },
+        {
+          "order_idx": 45469,
+          "orig_article_id": 76580,
+          "aligned_start": 170663651,
+          "aligned_end": 170666298,
+          "body_start": 170663660,
+          "title_tokens": 9,
+          "body_tokens": 2638
+        },
+        {
+          "order_idx": 46034,
+          "orig_article_id": 47211,
+          "aligned_start": 173144392,
+          "aligned_end": 173153047,
+          "body_start": 173144408,
+          "title_tokens": 16,
+          "body_tokens": 8639
+        },
+        {
+          "order_idx": 46556,
+          "orig_article_id": 44337,
+          "aligned_start": 175396029,
+          "aligned_end": 175397596,
+          "body_start": 175396037,
+          "title_tokens": 8,
+          "body_tokens": 1559
+        },
+        {
+          "order_idx": 47136,
+          "orig_article_id": 52425,
+          "aligned_start": 177503427,
+          "aligned_end": 177506912,
+          "body_start": 177503438,
+          "title_tokens": 11,
+          "body_tokens": 3474
+        },
+        {
+          "order_idx": 47687,
+          "orig_article_id": 38234,
+          "aligned_start": 179761602,
+          "aligned_end": 179763160,
+          "body_start": 179761616,
+          "title_tokens": 14,
+          "body_tokens": 1544
+        },
+        {
+          "order_idx": 48444,
+          "orig_article_id": 37214,
+          "aligned_start": 181920545,
+          "aligned_end": 181933513,
+          "body_start": 181920561,
+          "title_tokens": 16,
+          "body_tokens": 12952
+        },
+        {
+          "order_idx": 49001,
+          "orig_article_id": 38241,
+          "aligned_start": 184150639,
+          "aligned_end": 184155009,
+          "body_start": 184150652,
+          "title_tokens": 13,
+          "body_tokens": 4357
+        },
+        {
+          "order_idx": 49670,
+          "orig_article_id": 29999,
+          "aligned_start": 186194683,
+          "aligned_end": 186195096,
+          "body_start": 186194696,
+          "title_tokens": 13,
+          "body_tokens": 400
+        },
+        {
+          "order_idx": 50153,
+          "orig_article_id": 95460,
+          "aligned_start": 188090820,
+          "aligned_end": 188092278,
+          "body_start": 188090828,
+          "title_tokens": 8,
+          "body_tokens": 1450
+        },
+        {
+          "order_idx": 50820,
+          "orig_article_id": 98672,
+          "aligned_start": 190902217,
+          "aligned_end": 190910026,
+          "body_start": 190902221,
+          "title_tokens": 4,
+          "body_tokens": 7805
+        },
+        {
+          "order_idx": 51371,
+          "orig_article_id": 88584,
+          "aligned_start": 193327040,
+          "aligned_end": 193331572,
+          "body_start": 193327044,
+          "title_tokens": 4,
+          "body_tokens": 4528
+        },
+        {
+          "order_idx": 52017,
+          "orig_article_id": 54339,
+          "aligned_start": 196257285,
+          "aligned_end": 196275045,
+          "body_start": 196257292,
+          "title_tokens": 7,
+          "body_tokens": 17753
+        },
+        {
+          "order_idx": 52581,
+          "orig_article_id": 39741,
+          "aligned_start": 198860285,
+          "aligned_end": 198864216,
+          "body_start": 198860294,
+          "title_tokens": 9,
+          "body_tokens": 3922
+        },
+        {
+          "order_idx": 53147,
+          "orig_article_id": 89325,
+          "aligned_start": 201096490,
+          "aligned_end": 201097232,
+          "body_start": 201096493,
+          "title_tokens": 3,
+          "body_tokens": 739
+        },
+        {
+          "order_idx": 53613,
+          "orig_article_id": 78450,
+          "aligned_start": 203284271,
+          "aligned_end": 203285888,
+          "body_start": 203284284,
+          "title_tokens": 13,
+          "body_tokens": 1604
+        },
+        {
+          "order_idx": 54136,
+          "orig_article_id": 74133,
+          "aligned_start": 205598788,
+          "aligned_end": 205600517,
+          "body_start": 205598794,
+          "title_tokens": 6,
+          "body_tokens": 1723
+        },
+        {
+          "order_idx": 54649,
+          "orig_article_id": 68039,
+          "aligned_start": 207328122,
+          "aligned_end": 207331890,
+          "body_start": 207328130,
+          "title_tokens": 8,
+          "body_tokens": 3760
+        },
+        {
+          "order_idx": 55341,
+          "orig_article_id": 54329,
+          "aligned_start": 209410080,
+          "aligned_end": 209410698,
+          "body_start": 209410096,
+          "title_tokens": 16,
+          "body_tokens": 602
+        },
+        {
+          "order_idx": 55850,
+          "orig_article_id": 51114,
+          "aligned_start": 211458816,
+          "aligned_end": 211459251,
+          "body_start": 211458825,
+          "title_tokens": 9,
+          "body_tokens": 426
+        },
+        {
+          "order_idx": 56331,
+          "orig_article_id": 63069,
+          "aligned_start": 213406937,
+          "aligned_end": 213407954,
+          "body_start": 213406945,
+          "title_tokens": 8,
+          "body_tokens": 1009
+        },
+        {
+          "order_idx": 56851,
+          "orig_article_id": 84084,
+          "aligned_start": 215260120,
+          "aligned_end": 215265391,
+          "body_start": 215260124,
+          "title_tokens": 4,
+          "body_tokens": 5267
+        },
+        {
+          "order_idx": 57533,
+          "orig_article_id": 58568,
+          "aligned_start": 217579709,
+          "aligned_end": 217581779,
+          "body_start": 217579716,
+          "title_tokens": 7,
+          "body_tokens": 2063
+        },
+        {
+          "order_idx": 58069,
+          "orig_article_id": 49888,
+          "aligned_start": 219651549,
+          "aligned_end": 219654520,
+          "body_start": 219651562,
+          "title_tokens": 13,
+          "body_tokens": 2958
+        },
+        {
+          "order_idx": 58636,
+          "orig_article_id": 35329,
+          "aligned_start": 221525907,
+          "aligned_end": 221532460,
+          "body_start": 221525919,
+          "title_tokens": 12,
+          "body_tokens": 6541
+        },
+        {
+          "order_idx": 59303,
+          "orig_article_id": 78709,
+          "aligned_start": 224286221,
+          "aligned_end": 224289396,
+          "body_start": 224286246,
+          "title_tokens": 25,
+          "body_tokens": 3150
+        },
+        {
+          "order_idx": 59919,
+          "orig_article_id": 332,
+          "aligned_start": 226071483,
+          "aligned_end": 226076555,
+          "body_start": 226071491,
+          "title_tokens": 8,
+          "body_tokens": 5064
+        },
+        {
+          "order_idx": 60411,
+          "orig_article_id": 35282,
+          "aligned_start": 227892916,
+          "aligned_end": 227895509,
+          "body_start": 227892933,
+          "title_tokens": 17,
+          "body_tokens": 2576
+        },
+        {
+          "order_idx": 61057,
+          "orig_article_id": 63087,
+          "aligned_start": 230506877,
+          "aligned_end": 230507238,
+          "body_start": 230506888,
+          "title_tokens": 11,
+          "body_tokens": 350
+        },
+        {
+          "order_idx": 61506,
+          "orig_article_id": 2669,
+          "aligned_start": 232650366,
+          "aligned_end": 232664346,
+          "body_start": 232650373,
+          "title_tokens": 7,
+          "body_tokens": 13973
+        },
+        {
+          "order_idx": 61982,
+          "orig_article_id": 102300,
+          "aligned_start": 235163008,
+          "aligned_end": 235177411,
+          "body_start": 235163016,
+          "title_tokens": 8,
+          "body_tokens": 14395
+        },
+        {
+          "order_idx": 62434,
+          "orig_article_id": 84207,
+          "aligned_start": 237948954,
+          "aligned_end": 237952565,
+          "body_start": 237948966,
+          "title_tokens": 12,
+          "body_tokens": 3599
+        },
+        {
+          "order_idx": 62881,
+          "orig_article_id": 11407,
+          "aligned_start": 241211510,
+          "aligned_end": 241218143,
+          "body_start": 241211518,
+          "title_tokens": 8,
+          "body_tokens": 6625
+        },
+        {
+          "order_idx": 63366,
+          "orig_article_id": 100723,
+          "aligned_start": 244189656,
+          "aligned_end": 244193980,
+          "body_start": 244189660,
+          "title_tokens": 4,
+          "body_tokens": 4320
+        },
+        {
+          "order_idx": 63900,
+          "orig_article_id": 61112,
+          "aligned_start": 246512212,
+          "aligned_end": 246517601,
+          "body_start": 246512222,
+          "title_tokens": 10,
+          "body_tokens": 5379
+        },
+        {
+          "order_idx": 64419,
+          "orig_article_id": 62691,
+          "aligned_start": 248821903,
+          "aligned_end": 248830273,
+          "body_start": 248821909,
+          "title_tokens": 6,
+          "body_tokens": 8364
+        },
+        {
+          "order_idx": 64927,
+          "orig_article_id": 38833,
+          "aligned_start": 250954476,
+          "aligned_end": 250955551,
+          "body_start": 250954492,
+          "title_tokens": 16,
+          "body_tokens": 1059
+        },
+        {
+          "order_idx": 65375,
+          "orig_article_id": 70700,
+          "aligned_start": 252642311,
+          "aligned_end": 252646890,
+          "body_start": 252642320,
+          "title_tokens": 9,
+          "body_tokens": 4570
+        },
+        {
+          "order_idx": 65987,
+          "orig_article_id": 110947,
+          "aligned_start": 254560106,
+          "aligned_end": 254561498,
+          "body_start": 254560119,
+          "title_tokens": 13,
+          "body_tokens": 1379
+        },
+        {
+          "order_idx": 66836,
+          "orig_article_id": 81455,
+          "aligned_start": 255861749,
+          "aligned_end": 255862977,
+          "body_start": 255861757,
+          "title_tokens": 8,
+          "body_tokens": 1220
+        },
+        {
+          "order_idx": 67645,
+          "orig_article_id": 114562,
+          "aligned_start": 257468447,
+          "aligned_end": 257468873,
+          "body_start": 257468458,
+          "title_tokens": 11,
+          "body_tokens": 415
+        },
+        {
+          "order_idx": 68215,
+          "orig_article_id": 16740,
+          "aligned_start": 259335384,
+          "aligned_end": 259339617,
+          "body_start": 259335388,
+          "title_tokens": 4,
+          "body_tokens": 4229
+        },
+        {
+          "order_idx": 69195,
+          "orig_article_id": 51574,
+          "aligned_start": 263047996,
+          "aligned_end": 263060997,
+          "body_start": 263048010,
+          "title_tokens": 14,
+          "body_tokens": 12987
+        },
+        {
+          "order_idx": 69681,
+          "orig_article_id": 56617,
+          "aligned_start": 265703287,
+          "aligned_end": 265704989,
+          "body_start": 265703294,
+          "title_tokens": 7,
+          "body_tokens": 1695
+        },
+        {
+          "order_idx": 70372,
+          "orig_article_id": 54911,
+          "aligned_start": 268702368,
+          "aligned_end": 268703762,
+          "body_start": 268702376,
+          "title_tokens": 8,
+          "body_tokens": 1386
+        },
+        {
+          "order_idx": 70933,
+          "orig_article_id": 33819,
+          "aligned_start": 271574495,
+          "aligned_end": 271574718,
+          "body_start": 271574507,
+          "title_tokens": 12,
+          "body_tokens": 211
+        },
+        {
+          "order_idx": 71680,
+          "orig_article_id": 56319,
+          "aligned_start": 274572759,
+          "aligned_end": 274584504,
+          "body_start": 274572766,
+          "title_tokens": 7,
+          "body_tokens": 11738
+        },
+        {
+          "order_idx": 72601,
+          "orig_article_id": 113924,
+          "aligned_start": 280918312,
+          "aligned_end": 280925162,
+          "body_start": 280918326,
+          "title_tokens": 14,
+          "body_tokens": 6836
+        },
+        {
+          "order_idx": 73067,
+          "orig_article_id": 6714,
+          "aligned_start": 283056325,
+          "aligned_end": 283092324,
+          "body_start": 283056336,
+          "title_tokens": 11,
+          "body_tokens": 35988
+        },
+        {
+          "order_idx": 74230,
+          "orig_article_id": 48242,
+          "aligned_start": 289431806,
+          "aligned_end": 289446335,
+          "body_start": 289431814,
+          "title_tokens": 8,
+          "body_tokens": 14521
+        },
+        {
+          "order_idx": 74920,
+          "orig_article_id": 94236,
+          "aligned_start": 292567287,
+          "aligned_end": 292574190,
+          "body_start": 292567295,
+          "title_tokens": 8,
+          "body_tokens": 6895
+        },
+        {
+          "order_idx": 75478,
+          "orig_article_id": 58228,
+          "aligned_start": 295436606,
+          "aligned_end": 295465275,
+          "body_start": 295436617,
+          "title_tokens": 11,
+          "body_tokens": 28658
+        },
+        {
+          "order_idx": 75968,
+          "orig_article_id": 84110,
+          "aligned_start": 298508771,
+          "aligned_end": 298536426,
+          "body_start": 298508775,
+          "title_tokens": 4,
+          "body_tokens": 27651
+        },
+        {
+          "order_idx": 76468,
+          "orig_article_id": 83564,
+          "aligned_start": 301012726,
+          "aligned_end": 301022204,
+          "body_start": 301012732,
+          "title_tokens": 6,
+          "body_tokens": 9472
+        },
+        {
+          "order_idx": 76903,
+          "orig_article_id": 106149,
+          "aligned_start": 303623509,
+          "aligned_end": 303624852,
+          "body_start": 303623517,
+          "title_tokens": 8,
+          "body_tokens": 1335
+        },
+        {
+          "order_idx": 77480,
+          "orig_article_id": 68415,
+          "aligned_start": 306853670,
+          "aligned_end": 306857667,
+          "body_start": 306853685,
+          "title_tokens": 15,
+          "body_tokens": 3982
+        },
+        {
+          "order_idx": 78358,
+          "orig_article_id": 1284,
+          "aligned_start": 311088289,
+          "aligned_end": 311123680,
+          "body_start": 311088296,
+          "title_tokens": 7,
+          "body_tokens": 35384
+        },
+        {
+          "order_idx": 79405,
+          "orig_article_id": 8986,
+          "aligned_start": 316749577,
+          "aligned_end": 316773925,
+          "body_start": 316749587,
+          "title_tokens": 10,
+          "body_tokens": 24338
+        },
+        {
+          "order_idx": 80002,
+          "orig_article_id": 83312,
+          "aligned_start": 319840458,
+          "aligned_end": 319843941,
+          "body_start": 319840466,
+          "title_tokens": 8,
+          "body_tokens": 3475
+        },
+        {
+          "order_idx": 80827,
+          "orig_article_id": 82662,
+          "aligned_start": 323219979,
+          "aligned_end": 323227503,
+          "body_start": 323219983,
+          "title_tokens": 4,
+          "body_tokens": 7520
+        },
+        {
+          "order_idx": 81936,
+          "orig_article_id": 89928,
+          "aligned_start": 327918834,
+          "aligned_end": 327919529,
+          "body_start": 327918851,
+          "title_tokens": 17,
+          "body_tokens": 678
+        },
+        {
+          "order_idx": 83087,
+          "orig_article_id": 3471,
+          "aligned_start": 332174346,
+          "aligned_end": 332179650,
+          "body_start": 332174361,
+          "title_tokens": 15,
+          "body_tokens": 5289
+        },
+        {
+          "order_idx": 83879,
+          "orig_article_id": 107470,
+          "aligned_start": 335078618,
+          "aligned_end": 335080112,
+          "body_start": 335078634,
+          "title_tokens": 16,
+          "body_tokens": 1478
+        },
+        {
+          "order_idx": 85143,
+          "orig_article_id": 79440,
+          "aligned_start": 340042354,
+          "aligned_end": 340043313,
+          "body_start": 340042365,
+          "title_tokens": 11,
+          "body_tokens": 948
+        },
+        {
+          "order_idx": 86069,
+          "orig_article_id": 53054,
+          "aligned_start": 343281176,
+          "aligned_end": 343283751,
+          "body_start": 343281191,
+          "title_tokens": 15,
+          "body_tokens": 2560
+        },
+        {
+          "order_idx": 86720,
+          "orig_article_id": 87493,
+          "aligned_start": 346970697,
+          "aligned_end": 346975561,
+          "body_start": 346970707,
+          "title_tokens": 10,
+          "body_tokens": 4854
+        },
+        {
+          "order_idx": 87390,
+          "orig_article_id": 84774,
+          "aligned_start": 350480248,
+          "aligned_end": 350482610,
+          "body_start": 350480260,
+          "title_tokens": 12,
+          "body_tokens": 2350
+        },
+        {
+          "order_idx": 87896,
+          "orig_article_id": 102994,
+          "aligned_start": 354497784,
+          "aligned_end": 354499782,
+          "body_start": 354497798,
+          "title_tokens": 14,
+          "body_tokens": 1984
+        },
+        {
+          "order_idx": 88381,
+          "orig_article_id": 79644,
+          "aligned_start": 358494732,
+          "aligned_end": 358500282,
+          "body_start": 358494742,
+          "title_tokens": 10,
+          "body_tokens": 5540
+        },
+        {
+          "order_idx": 89168,
+          "orig_article_id": 61012,
+          "aligned_start": 362823994,
+          "aligned_end": 362824733,
+          "body_start": 362824004,
+          "title_tokens": 10,
+          "body_tokens": 729
+        },
+        {
+          "order_idx": 89850,
+          "orig_article_id": 94385,
+          "aligned_start": 365824752,
+          "aligned_end": 365826987,
+          "body_start": 365824763,
+          "title_tokens": 11,
+          "body_tokens": 2224
+        },
+        {
+          "order_idx": 90599,
+          "orig_article_id": 113005,
+          "aligned_start": 368939118,
+          "aligned_end": 368946101,
+          "body_start": 368939128,
+          "title_tokens": 10,
+          "body_tokens": 6973
+        },
+        {
+          "order_idx": 91295,
+          "orig_article_id": 39970,
+          "aligned_start": 372796683,
+          "aligned_end": 372801368,
+          "body_start": 372796692,
+          "title_tokens": 9,
+          "body_tokens": 4676
+        },
+        {
+          "order_idx": 91767,
+          "orig_article_id": 65133,
+          "aligned_start": 375067194,
+          "aligned_end": 375068836,
+          "body_start": 375067206,
+          "title_tokens": 12,
+          "body_tokens": 1630
+        },
+        {
+          "order_idx": 92652,
+          "orig_article_id": 93404,
+          "aligned_start": 376839230,
+          "aligned_end": 376840034,
+          "body_start": 376839250,
+          "title_tokens": 20,
+          "body_tokens": 784
+        },
+        {
+          "order_idx": 93446,
+          "orig_article_id": 60143,
+          "aligned_start": 380331708,
+          "aligned_end": 380339084,
+          "body_start": 380331717,
+          "title_tokens": 9,
+          "body_tokens": 7367
+        },
+        {
+          "order_idx": 94100,
+          "orig_article_id": 8171,
+          "aligned_start": 382765021,
+          "aligned_end": 382767309,
+          "body_start": 382765039,
+          "title_tokens": 18,
+          "body_tokens": 2270
+        },
+        {
+          "order_idx": 95208,
+          "orig_article_id": 14624,
+          "aligned_start": 387278289,
+          "aligned_end": 387296257,
+          "body_start": 387278293,
+          "title_tokens": 4,
+          "body_tokens": 17964
+        },
+        {
+          "order_idx": 95776,
+          "orig_article_id": 19886,
+          "aligned_start": 389127279,
+          "aligned_end": 389134354,
+          "body_start": 389127288,
+          "title_tokens": 9,
+          "body_tokens": 7066
+        }
+      ]
+    },
+    "S4_extreme": {
+      "weight": 0.14744255123362573,
+      "full_body_tokens": 65356020,
+      "dev_body_tokens": 205286,
+      "dev_aligned_tokens": 205816,
+      "n_articles": 62,
+      "spans": [
+        {
+          "order_idx": 0,
+          "orig_article_id": 32053,
+          "aligned_start": 0,
+          "aligned_end": 218,
+          "body_start": 14,
+          "title_tokens": 14,
+          "body_tokens": 204
+        },
+        {
+          "order_idx": 6411,
+          "orig_article_id": 83948,
+          "aligned_start": 23604285,
+          "aligned_end": 23605059,
+          "body_start": 23604292,
+          "title_tokens": 7,
+          "body_tokens": 767
+        },
+        {
+          "order_idx": 8305,
+          "orig_article_id": 3055,
+          "aligned_start": 30437199,
+          "aligned_end": 30438600,
+          "body_start": 30437203,
+          "title_tokens": 4,
+          "body_tokens": 1397
+        },
+        {
+          "order_idx": 10939,
+          "orig_article_id": 43680,
+          "aligned_start": 39799444,
+          "aligned_end": 39801485,
+          "body_start": 39799457,
+          "title_tokens": 13,
+          "body_tokens": 2028
+        },
+        {
+          "order_idx": 12911,
+          "orig_article_id": 91813,
+          "aligned_start": 45778731,
+          "aligned_end": 45779882,
+          "body_start": 45778737,
+          "title_tokens": 6,
+          "body_tokens": 1145
+        },
+        {
+          "order_idx": 14018,
+          "orig_article_id": 82022,
+          "aligned_start": 49649429,
+          "aligned_end": 49651045,
+          "body_start": 49649433,
+          "title_tokens": 4,
+          "body_tokens": 1612
+        },
+        {
+          "order_idx": 15754,
+          "orig_article_id": 51329,
+          "aligned_start": 56398073,
+          "aligned_end": 56409865,
+          "body_start": 56398082,
+          "title_tokens": 9,
+          "body_tokens": 11783
+        },
+        {
+          "order_idx": 17272,
+          "orig_article_id": 117131,
+          "aligned_start": 61505511,
+          "aligned_end": 61505923,
+          "body_start": 61505518,
+          "title_tokens": 7,
+          "body_tokens": 405
+        },
+        {
+          "order_idx": 18599,
+          "orig_article_id": 74672,
+          "aligned_start": 65845743,
+          "aligned_end": 65852983,
+          "body_start": 65845747,
+          "title_tokens": 4,
+          "body_tokens": 7236
+        },
+        {
+          "order_idx": 19673,
+          "orig_article_id": 31299,
+          "aligned_start": 70625613,
+          "aligned_end": 70625958,
+          "body_start": 70625621,
+          "title_tokens": 8,
+          "body_tokens": 337
+        },
+        {
+          "order_idx": 20520,
+          "orig_article_id": 74466,
+          "aligned_start": 73507088,
+          "aligned_end": 73509339,
+          "body_start": 73507100,
+          "title_tokens": 12,
+          "body_tokens": 2239
+        },
+        {
+          "order_idx": 23080,
+          "orig_article_id": 64024,
+          "aligned_start": 83504067,
+          "aligned_end": 83506846,
+          "body_start": 83504071,
+          "title_tokens": 4,
+          "body_tokens": 2775
+        },
+        {
+          "order_idx": 26033,
+          "orig_article_id": 103843,
+          "aligned_start": 95347456,
+          "aligned_end": 95349246,
+          "body_start": 95347462,
+          "title_tokens": 6,
+          "body_tokens": 1784
+        },
+        {
+          "order_idx": 26480,
+          "orig_article_id": 77392,
+          "aligned_start": 96510993,
+          "aligned_end": 96514616,
+          "body_start": 96511004,
+          "title_tokens": 11,
+          "body_tokens": 3612
+        },
+        {
+          "order_idx": 27091,
+          "orig_article_id": 74727,
+          "aligned_start": 98428520,
+          "aligned_end": 98431452,
+          "body_start": 98428528,
+          "title_tokens": 8,
+          "body_tokens": 2924
+        },
+        {
+          "order_idx": 28351,
+          "orig_article_id": 2959,
+          "aligned_start": 101135270,
+          "aligned_end": 101147762,
+          "body_start": 101135276,
+          "title_tokens": 6,
+          "body_tokens": 12486
+        },
+        {
+          "order_idx": 29291,
+          "orig_article_id": 62961,
+          "aligned_start": 104224668,
+          "aligned_end": 104226545,
+          "body_start": 104224674,
+          "title_tokens": 6,
+          "body_tokens": 1871
+        },
+        {
+          "order_idx": 30356,
+          "orig_article_id": 69163,
+          "aligned_start": 108510327,
+          "aligned_end": 108510649,
+          "body_start": 108510334,
+          "title_tokens": 7,
+          "body_tokens": 315
+        },
+        {
+          "order_idx": 31677,
+          "orig_article_id": 88050,
+          "aligned_start": 112834040,
+          "aligned_end": 112842210,
+          "body_start": 112834045,
+          "title_tokens": 5,
+          "body_tokens": 8165
+        },
+        {
+          "order_idx": 33156,
+          "orig_article_id": 105419,
+          "aligned_start": 118011941,
+          "aligned_end": 118016862,
+          "body_start": 118011951,
+          "title_tokens": 10,
+          "body_tokens": 4911
+        },
+        {
+          "order_idx": 33801,
+          "orig_article_id": 33121,
+          "aligned_start": 119590191,
+          "aligned_end": 119590516,
+          "body_start": 119590196,
+          "title_tokens": 5,
+          "body_tokens": 320
+        },
+        {
+          "order_idx": 34526,
+          "orig_article_id": 22335,
+          "aligned_start": 120056466,
+          "aligned_end": 120056933,
+          "body_start": 120056471,
+          "title_tokens": 5,
+          "body_tokens": 462
+        },
+        {
+          "order_idx": 35255,
+          "orig_article_id": 117184,
+          "aligned_start": 121635656,
+          "aligned_end": 121643635,
+          "body_start": 121635660,
+          "title_tokens": 4,
+          "body_tokens": 7975
+        },
+        {
+          "order_idx": 37017,
+          "orig_article_id": 77065,
+          "aligned_start": 131194923,
+          "aligned_end": 131197213,
+          "body_start": 131194929,
+          "title_tokens": 6,
+          "body_tokens": 2284
+        },
+        {
+          "order_idx": 39591,
+          "orig_article_id": 72984,
+          "aligned_start": 145607604,
+          "aligned_end": 145608963,
+          "body_start": 145607621,
+          "title_tokens": 17,
+          "body_tokens": 1342
+        },
+        {
+          "order_idx": 45008,
+          "orig_article_id": 108870,
+          "aligned_start": 168987623,
+          "aligned_end": 168988175,
+          "body_start": 168987636,
+          "title_tokens": 13,
+          "body_tokens": 539
+        },
+        {
+          "order_idx": 47015,
+          "orig_article_id": 51758,
+          "aligned_start": 177003343,
+          "aligned_end": 177004500,
+          "body_start": 177003354,
+          "title_tokens": 11,
+          "body_tokens": 1146
+        },
+        {
+          "order_idx": 50158,
+          "orig_article_id": 102229,
+          "aligned_start": 188100834,
+          "aligned_end": 188101635,
+          "body_start": 188100841,
+          "title_tokens": 7,
+          "body_tokens": 794
+        },
+        {
+          "order_idx": 50921,
+          "orig_article_id": 43345,
+          "aligned_start": 191285190,
+          "aligned_end": 191289107,
+          "body_start": 191285208,
+          "title_tokens": 18,
+          "body_tokens": 3899
+        },
+        {
+          "order_idx": 51614,
+          "orig_article_id": 52074,
+          "aligned_start": 194593712,
+          "aligned_end": 194594512,
+          "body_start": 194593730,
+          "title_tokens": 18,
+          "body_tokens": 782
+        },
+        {
+          "order_idx": 52304,
+          "orig_article_id": 68180,
+          "aligned_start": 197637853,
+          "aligned_end": 197638905,
+          "body_start": 197637857,
+          "title_tokens": 4,
+          "body_tokens": 1048
+        },
+        {
+          "order_idx": 53029,
+          "orig_article_id": 2262,
+          "aligned_start": 200691184,
+          "aligned_end": 200693310,
+          "body_start": 200691193,
+          "title_tokens": 9,
+          "body_tokens": 2117
+        },
+        {
+          "order_idx": 53991,
+          "orig_article_id": 49939,
+          "aligned_start": 204982807,
+          "aligned_end": 204987806,
+          "body_start": 204982815,
+          "title_tokens": 8,
+          "body_tokens": 4991
+        },
+        {
+          "order_idx": 54771,
+          "orig_article_id": 72687,
+          "aligned_start": 207828412,
+          "aligned_end": 207834372,
+          "body_start": 207828416,
+          "title_tokens": 4,
+          "body_tokens": 5956
+        },
+        {
+          "order_idx": 55388,
+          "orig_article_id": 108297,
+          "aligned_start": 209543514,
+          "aligned_end": 209548490,
+          "body_start": 209543525,
+          "title_tokens": 11,
+          "body_tokens": 4965
+        },
+        {
+          "order_idx": 56609,
+          "orig_article_id": 90282,
+          "aligned_start": 214411425,
+          "aligned_end": 214413215,
+          "body_start": 214411434,
+          "title_tokens": 9,
+          "body_tokens": 1781
+        },
+        {
+          "order_idx": 57247,
+          "orig_article_id": 69790,
+          "aligned_start": 216652112,
+          "aligned_end": 216654587,
+          "body_start": 216652116,
+          "title_tokens": 4,
+          "body_tokens": 2471
+        },
+        {
+          "order_idx": 58889,
+          "orig_article_id": 83891,
+          "aligned_start": 222484156,
+          "aligned_end": 222494962,
+          "body_start": 222484163,
+          "title_tokens": 7,
+          "body_tokens": 10799
+        },
+        {
+          "order_idx": 61289,
+          "orig_article_id": 2391,
+          "aligned_start": 231482776,
+          "aligned_end": 231494604,
+          "body_start": 231482780,
+          "title_tokens": 4,
+          "body_tokens": 11824
+        },
+        {
+          "order_idx": 63044,
+          "orig_article_id": 54772,
+          "aligned_start": 242343891,
+          "aligned_end": 242350545,
+          "body_start": 242343905,
+          "title_tokens": 14,
+          "body_tokens": 6640
+        },
+        {
+          "order_idx": 64282,
+          "orig_article_id": 62736,
+          "aligned_start": 248042606,
+          "aligned_end": 248046386,
+          "body_start": 248042613,
+          "title_tokens": 7,
+          "body_tokens": 3773
+        },
+        {
+          "order_idx": 65859,
+          "orig_article_id": 75502,
+          "aligned_start": 254185671,
+          "aligned_end": 254194488,
+          "body_start": 254185684,
+          "title_tokens": 13,
+          "body_tokens": 8804
+        },
+        {
+          "order_idx": 68868,
+          "orig_article_id": 72874,
+          "aligned_start": 261660435,
+          "aligned_end": 261660925,
+          "body_start": 261660442,
+          "title_tokens": 7,
+          "body_tokens": 483
+        },
+        {
+          "order_idx": 69550,
+          "orig_article_id": 62094,
+          "aligned_start": 265113364,
+          "aligned_end": 265118666,
+          "body_start": 265113380,
+          "title_tokens": 16,
+          "body_tokens": 5286
+        },
+        {
+          "order_idx": 70270,
+          "orig_article_id": 110902,
+          "aligned_start": 268189372,
+          "aligned_end": 268189805,
+          "body_start": 268189378,
+          "title_tokens": 6,
+          "body_tokens": 427
+        },
+        {
+          "order_idx": 71725,
+          "orig_article_id": 95353,
+          "aligned_start": 274768992,
+          "aligned_end": 274773619,
+          "body_start": 274769014,
+          "title_tokens": 22,
+          "body_tokens": 4605
+        },
+        {
+          "order_idx": 74754,
+          "orig_article_id": 33590,
+          "aligned_start": 291655543,
+          "aligned_end": 291655796,
+          "body_start": 291655554,
+          "title_tokens": 11,
+          "body_tokens": 242
+        },
+        {
+          "order_idx": 76564,
+          "orig_article_id": 83527,
+          "aligned_start": 301744394,
+          "aligned_end": 301745777,
+          "body_start": 301744408,
+          "title_tokens": 14,
+          "body_tokens": 1369
+        },
+        {
+          "order_idx": 83147,
+          "orig_article_id": 53607,
+          "aligned_start": 332412287,
+          "aligned_end": 332415733,
+          "body_start": 332412300,
+          "title_tokens": 13,
+          "body_tokens": 3433
+        },
+        {
+          "order_idx": 86796,
+          "orig_article_id": 70253,
+          "aligned_start": 347385363,
+          "aligned_end": 347394391,
+          "body_start": 347385366,
+          "title_tokens": 3,
+          "body_tokens": 9025
+        },
+        {
+          "order_idx": 89241,
+          "orig_article_id": 82793,
+          "aligned_start": 363191962,
+          "aligned_end": 363207554,
+          "body_start": 363191975,
+          "title_tokens": 13,
+          "body_tokens": 15579
+        },
+        {
+          "order_idx": 93154,
+          "orig_article_id": 79772,
+          "aligned_start": 379120942,
+          "aligned_end": 379124175,
+          "body_start": 379120953,
+          "title_tokens": 11,
+          "body_tokens": 3222
+        },
+        {
+          "order_idx": 97705,
+          "orig_article_id": 107280,
+          "aligned_start": 397604720,
+          "aligned_end": 397607208,
+          "body_start": 397604724,
+          "title_tokens": 4,
+          "body_tokens": 2484
+        },
+        {
+          "order_idx": 103564,
+          "orig_article_id": 93301,
+          "aligned_start": 418222525,
+          "aligned_end": 418224108,
+          "body_start": 418222535,
+          "title_tokens": 10,
+          "body_tokens": 1573
+        },
+        {
+          "order_idx": 109391,
+          "orig_article_id": 80252,
+          "aligned_start": 438975592,
+          "aligned_end": 438977262,
+          "body_start": 438975604,
+          "title_tokens": 12,
+          "body_tokens": 1658
+        },
+        {
+          "order_idx": 110143,
+          "orig_article_id": 25149,
+          "aligned_start": 440403237,
+          "aligned_end": 440403789,
+          "body_start": 440403241,
+          "title_tokens": 4,
+          "body_tokens": 548
+        },
+        {
+          "order_idx": 110531,
+          "orig_article_id": 21139,
+          "aligned_start": 440598590,
+          "aligned_end": 440598880,
+          "body_start": 440598593,
+          "title_tokens": 3,
+          "body_tokens": 287
+        },
+        {
+          "order_idx": 110902,
+          "orig_article_id": 24942,
+          "aligned_start": 440846729,
+          "aligned_end": 440847928,
+          "body_start": 440846733,
+          "title_tokens": 4,
+          "body_tokens": 1195
+        },
+        {
+          "order_idx": 111332,
+          "orig_article_id": 53997,
+          "aligned_start": 441081328,
+          "aligned_end": 441081688,
+          "body_start": 441081337,
+          "title_tokens": 9,
+          "body_tokens": 351
+        },
+        {
+          "order_idx": 111805,
+          "orig_article_id": 25251,
+          "aligned_start": 441324903,
+          "aligned_end": 441325169,
+          "body_start": 441324907,
+          "title_tokens": 4,
+          "body_tokens": 262
+        },
+        {
+          "order_idx": 112616,
+          "orig_article_id": 22401,
+          "aligned_start": 441765483,
+          "aligned_end": 441765890,
+          "body_start": 441765487,
+          "title_tokens": 4,
+          "body_tokens": 403
+        },
+        {
+          "order_idx": 113487,
+          "orig_article_id": 25188,
+          "aligned_start": 442281740,
+          "aligned_end": 442281897,
+          "body_start": 442281751,
+          "title_tokens": 11,
+          "body_tokens": 146
+        }
+      ]
+    }
+  }
+}

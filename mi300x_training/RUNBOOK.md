@@ -1,0 +1,162 @@
+# MI300X End-to-End Setup & Training Playbook (`mi300x_training`)
+
+> **Billing Hygiene:** Pack `tier_b_mi300x_data.zip` and `tier_b_mi300x_code.zip` **locally FIRST** before starting the MI300X droplet. Remember on AMD Developer Cloud: **stopped droplets still burn credits** — download `static15_weights_tierb.bin` and **destroy/terminate** the droplet as soon as training finishes.
+
+---
+
+## Step 1: Local Machine — Pack Data & Code (Before Creating Droplet)
+
+Run on your local laptop:
+```bash
+cd /mnt/Library/hutter_prz
+bash mi300x_training/package_mi300x_bundle.sh
+```
+This creates two verified zips:
+1. `mi300x_training/tier_b_mi300x_data.zip` (`~385 MB`, one-time upload: `data/tier_b_*`, `models/6m.tch`).
+2. `mi300x_training/tier_b_mi300x_code.zip` (`< 300 KB`, standalone code + tests + C++ sources, zero T4 files).
+
+*(Optional Git workflow: extract `tier_b_mi300x_code.zip` into a private GitHub repo so `git pull` updates code on the droplet in `< 1s` without re-uploading anything.)*
+
+---
+
+## Step 2: Spin Up MI300X Droplet & Upload Data Once
+
+1. Create `1× MI300X` (`192 GB` HBM3, `240 GB` RAM, `5 TB` NVMe `/scratch`) droplet and SSH in (you can now create it!).
+2. Create `DATA_ROOT` on the NVMe scratch disk and upload `tier_b_mi300x_data.zip` **once** (via `scp` from your laptop):
+   ```bash
+   # On your laptop:
+   scp /mnt/Library/hutter_prz/mi300x_training/tier_b_mi300x_data.zip root@<DROPLET_IP>:/scratch/
+   scp /mnt/Library/hutter_prz/mi300x_training/tier_b_mi300x_code.zip root@<DROPLET_IP>:/scratch/
+   ```
+3. On the MI300X droplet:
+   ```bash
+   mkdir -p /scratch/hutter_prz /scratch/hutter_prz/mi300x_train /scratch/hutter_prz/priors_205 /scratch/hutter_prz/checkpoints
+   unzip -q /scratch/tier_b_mi300x_data.zip -d /scratch/hutter_prz/
+
+   # Either unzip code OR git clone your standalone private repo:
+   unzip -q /scratch/tier_b_mi300x_code.zip -d /scratch/hutter_prz/mi300x_train/
+   # OR: git clone <YOUR_PRIVATE_REPO_URL> /scratch/hutter_prz/mi300x_train
+   ```
+
+---
+
+## Step 3: Environment Setup, Kernel Check & Local Unit Tests
+
+```bash
+cd /scratch/hutter_prz/mi300x_train
+DATA_ROOT=/scratch/hutter_prz bash mi300x_training/setup_mi300x.sh
+```
+This automatically:
+- Symlinks `data -> /scratch/hutter_prz/data` and `models -> /scratch/hutter_prz/models`
+- Verifies `rocminfo` / `torch.cuda.is_available()` (`gfx942`)
+- Installs `flash-linear-attention[rocm]` + `jaxtyping` if missing
+- Compiles `mi300x_training/precompute_full205_ppmd`
+- Run the fast MI300X test suite on the droplet to confirm everything works before spending GPU time:
+  ```bash
+  PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tests/test_training/test_model_mi300x.py tests/test_training/test_full205_dataset.py -v
+  ```
+
+---
+
+## Step 4: Fine-Grained `bench_mi300x` Sweep (Find `<= 10 min/epoch` Config)
+
+Run inside `tmux` so SSH drops never kill it:
+```bash
+tmux new -s mi300x
+cd /scratch/hutter_prz/mi300x_train
+python3 -m mi300x_training.bench_mi300x \
+  --preset full \
+  --out-json /scratch/hutter_prz/bench_mi300x.json \
+  --log-file /scratch/hutter_prz/bench_mi300x.log
+```
+Check:
+- `preflight.fla_parity_ok == True`
+- Leaderboard winners hitting `<= 10.0 min/epoch` (`>= 740,850 tok/s`)
+- Recommended Stage 1 and QAT CLI flags saved in `/scratch/hutter_prz/bench_mi300x.json`.
+
+---
+
+## Step 5: Generate Decode-Matched `(256 MB, _CutOff=1)` Full-205 Priors (`~20–30 min` Once)
+
+```bash
+cd /scratch/hutter_prz/mi300x_train
+./mi300x_training/precompute_full205_ppmd \
+  --tokens data/tier_b_dict.uint8 \
+  --bounds data/tier_b_dict_boundaries.int32 \
+  --titles data/tier_b_titles_dict.uint8 \
+  --titles-bounds data/tier_b_titles_dict_boundaries.int32 \
+  --order data/tier_b_order.int32 \
+  --out-dir /scratch/hutter_prz/priors_205 \
+  --format full205_ufp8 \
+  --mem-mb 256 \
+  --cutoff 1
+```
+Verify `/scratch/hutter_prz/priors_205/priors_full205.ufp8` (`~91.1 GB`) and `mass_diagnostic.json` (`"format": "full205_ufp8"`, `"ppmd_mem_mb": 256`, `"ppmd_cutoff": 1`).
+
+---
+
+## Step 6: Run Continuous Training (`stage1_bf16 -> qat -> cooldown_export`)
+
+Run inside `tmux` (live logs go to stdout + `/scratch/hutter_prz/checkpoints/train.log` + `metrics.jsonl`):
+```bash
+cd /scratch/hutter_prz/mi300x_train
+python3 -m mi300x_training.train_mi300x \
+  --data-dir /scratch/hutter_prz/priors_205 \
+  --init-ckpt models/6m.tch \
+  --out-dir /scratch/hutter_prz/checkpoints \
+  --bench-json /scratch/hutter_prz/bench_mi300x.json \
+  --mode all \
+  --stage1-epochs 3 \
+  --qat-epochs 1 \
+  --cooldown-epochs 1 \
+  --dev-tokens 1500000 \
+  --lr 1.5e-5 \
+  --log-every 50 \
+  --eval-every 500 \
+  --save-every 500 \
+  --export-path /scratch/hutter_prz/checkpoints/static15_weights_tierb.bin
+```
+*(In a second SSH terminal, watch live progress anytime with: `tail -f /scratch/hutter_prz/checkpoints/train.log`)*
+
+### If Interrupted / Resuming
+Resume from the latest mid-epoch or epoch-end checkpoint without losing optimizer state:
+```bash
+python3 -m mi300x_training.train_mi300x \
+  --data-dir /scratch/hutter_prz/priors_205 \
+  --out-dir /scratch/hutter_prz/checkpoints \
+  --bench-json /scratch/hutter_prz/bench_mi300x.json \
+  --resume /scratch/hutter_prz/checkpoints/stage1_bf16_latest_step.tch \
+  --mode all \
+  --stage1-epochs 3 \
+  --qat-epochs 1 \
+  --cooldown-epochs 1 \
+  --dev-tokens 1500000 \
+  --log-every 50 \
+  --eval-every 500 \
+  --save-every 500 \
+  --export-path /scratch/hutter_prz/checkpoints/static15_weights_tierb.bin
+```
+
+---
+
+## Step 7: Download Exported Weights & Terminate Droplet
+
+1. Copy `/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin` (`<= 2,940,000 B`), `bench_mi300x.json`, `train.log`, and `metrics.jsonl` back to your local machine:
+   ```bash
+   # On your laptop:
+   scp root@<DROPLET_IP>:/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin /mnt/Library/hutter_prz/models/
+   scp root@<DROPLET_IP>:/scratch/hutter_prz/bench_mi300x.json /mnt/Library/hutter_prz/docs/
+   scp root@<DROPLET_IP>:/scratch/hutter_prz/checkpoints/train.log /mnt/Library/hutter_prz/docs/mi300x_train.log
+   ```
+2. **Immediately destroy/terminate the MI300X droplet** on AMD Developer Cloud so billing stops.
+
+---
+
+## Step 8: Local `FastKDACodec` Truth Gate (`Dev` + `Holdout` + `15M` Warmup)
+
+Run on your local laptop and log results in `docs/tier_b_benchmark_ledger.md`:
+```bash
+cd /mnt/Library/hutter_prz
+/mnt/Library/ltc_snn_framework/snn_env/bin/python scratch/eval_stratified.py dev --weights models/static15_weights_tierb.bin
+/mnt/Library/ltc_snn_framework/snn_env/bin/python scratch/eval_stratified.py holdout --weights models/static15_weights_tierb.bin
+```

@@ -178,19 +178,15 @@ python3 -m mi300x_training.train_mi300x \
 
 ## Step 7: Download Exported Weights & Terminate Droplet
 
-1. Copy `/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin` (`<= 2,940,000 B`), `bench_mi300x.json`, `train.log`, and `metrics.jsonl` out of the container to the droplet host, then `scp` back to your laptop:
+1. One-liner from your **laptop** (when SSH lands on the droplet host outside the Docker container):
    ```bash
-   # On the droplet host:
-   docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin /tmp/
-   docker cp <CONTAINER_ID>:/scratch/hutter_prz/bench_mi300x.json /tmp/
-   docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/train.log /tmp/mi300x_train.log
-   docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/metrics.jsonl /tmp/mi300x_metrics.jsonl
-
-   # On your laptop:
-   scp root@<DROPLET_IP>:/tmp/static15_weights_tierb.bin /mnt/Library/hutter_prz/models/
-   scp root@<DROPLET_IP>:/tmp/bench_mi300x.json /mnt/Library/hutter_prz/docs/
-   scp root@<DROPLET_IP>:/tmp/mi300x_train.log /mnt/Library/hutter_prz/docs/
-   scp root@<DROPLET_IP>:/tmp/mi300x_metrics.jsonl /mnt/Library/hutter_prz/docs/
+   ssh root@<DROPLET_IP> "docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin /tmp/static15_weights_tierb.bin" && scp root@<DROPLET_IP>:/tmp/static15_weights_tierb.bin /mnt/Library/hutter_prz/models/
+   ```
+   Or copy all artifacts (`static15_weights_tierb.bin`, `bench_mi300x.json`, `train.log`, `metrics.jsonl`) in one pass:
+   ```bash
+   ssh root@<DROPLET_IP> "docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin /tmp/static15_weights_tierb.bin && docker cp <CONTAINER_ID>:/scratch/hutter_prz/bench_mi300x.json /tmp/bench_mi300x.json && docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/train.log /tmp/mi300x_train.log && docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/metrics.jsonl /tmp/mi300x_metrics.jsonl" && \
+   scp root@<DROPLET_IP>:/tmp/static15_weights_tierb.bin /mnt/Library/hutter_prz/models/ && \
+   scp root@<DROPLET_IP>:/tmp/bench_mi300x.json root@<DROPLET_IP>:/tmp/mi300x_train.log root@<DROPLET_IP>:/tmp/mi300x_metrics.jsonl /mnt/Library/hutter_prz/docs/
    ```
 2. **Immediately destroy/terminate the MI300X droplet** on AMD Developer Cloud so billing stops.
 

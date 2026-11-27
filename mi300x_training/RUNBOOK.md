@@ -127,8 +127,7 @@ python3 -m mi300x_training.train_mi300x \
   --lr 1.5e-5 \
   --log-every 50 \
   --eval-every 500 \
-  --save-every 500 \
-  --export-path /scratch/hutter_prz/checkpoints/static15_weights_tierb.bin
+  --save-every 500
 ```
 *(In a second SSH terminal, watch live progress anytime with: `tail -f /scratch/hutter_prz/checkpoints/train.log`)*
 *(If running without `bench_mi300x.json`, pass `--batch-size 256 --seq-len 1024 --compile-mode default --sdpa flash --vocab-pad 256 --optimizer batched_muon`.)*
@@ -148,8 +147,7 @@ python3 -m mi300x_training.train_mi300x \
   --dev-tokens 1500000 \
   --log-every 50 \
   --eval-every 500 \
-  --save-every 500 \
-  --export-path /scratch/hutter_prz/checkpoints/static15_weights_tierb.bin
+  --save-every 500
 ```
 
 ---

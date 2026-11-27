@@ -66,12 +66,12 @@ This automatically:
 Start this right after `setup_mi300x.sh` in its **own `tmux` session** pinned to core `19` so it runs uninterrupted (`0%` GPU, `~350 MB` RAM) while you run `bench_mi300x` on the GPU:
 ```bash
 tmux new -d -s precompute "cd /scratch/hutter_prz/mi300x_train && taskset -c 19 ./mi300x_training/precompute_full205_ppmd \
-  --tokens data/tier_b_dict.uint8 \
-  --bounds data/tier_b_dict_boundaries.int32 \
-  --titles data/tier_b_titles_dict.uint8 \
-  --titles-bounds data/tier_b_titles_dict_boundaries.int32 \
-  --order data/tier_b_order.int32 \
-  --out-dir /scratch/hutter_prz/priors_205 \
+  data/tier_b_dict.uint8 \
+  data/tier_b_dict_boundaries.int32 \
+  data/tier_b_titles_dict.uint8 \
+  data/tier_b_titles_dict_boundaries.int32 \
+  data/tier_b_order.int32 \
+  /scratch/hutter_prz/priors_205 \
   --format full205_ufp8 \
   --mem-mb 256 \
   --cutoff 1 \

@@ -19,24 +19,27 @@ This creates two verified zips:
 
 ---
 
-## Step 2: Spin Up MI300X Droplet & Upload Data Once
+## Step 2: Spin Up MI300X Droplet & Upload Data Into Container (`scp` + `docker cp`)
 
-1. Create `1× MI300X` (`192 GB` HBM3, `240 GB` RAM, `5 TB` NVMe `/scratch`) droplet and SSH in (you can now create it!).
-2. Create `DATA_ROOT` on the NVMe scratch disk and upload `tier_b_mi300x_data.zip` **once** (via `scp` from your laptop):
+1. Create `1× MI300X` (`192 GB` HBM3, `240 GB` RAM, `5 TB` NVMe `/scratch`, PyTorch 2.15.0 / ROCm 10.2 container) droplet.
+2. **On your local laptop**, `scp` `tier_b_mi300x_data.zip` (`250 MB`) to the droplet host (or straight into `/scratch/` if SSH lands directly in the container):
    ```bash
-   # On your laptop:
-   scp /mnt/Library/hutter_prz/mi300x_training/tier_b_mi300x_data.zip root@<DROPLET_IP>:/scratch/
-   scp /mnt/Library/hutter_prz/mi300x_training/tier_b_mi300x_code.zip root@<DROPLET_IP>:/scratch/
+   # On your local laptop:
+   scp /mnt/Library/hutter_prz/mi300x_training/tier_b_mi300x_data.zip root@<DROPLET_IP>:/tmp/
    ```
-3. On the MI300X droplet:
+3. **On the droplet host**, copy into the running Docker container (`<CONTAINER_ID>`, e.g. `788657876a83`) and enter the container:
    ```bash
-   mkdir -p /scratch/hutter_prz /scratch/hutter_prz/mi300x_train /scratch/hutter_prz/priors_205 /scratch/hutter_prz/checkpoints
-   unzip -q /scratch/tier_b_mi300x_data.zip -d /scratch/hutter_prz/
-
-   # Either unzip code OR git clone your standalone private repo:
-   unzip -q /scratch/tier_b_mi300x_code.zip -d /scratch/hutter_prz/mi300x_train/
-   # OR: git clone <YOUR_PRIVATE_REPO_URL> /scratch/hutter_prz/mi300x_train
+   docker cp /tmp/tier_b_mi300x_data.zip <CONTAINER_ID>:/scratch/
+   rm -f /tmp/tier_b_mi300x_data.zip
+   docker exec -it <CONTAINER_ID> bash
    ```
+4. **Inside the container (`root@<CONTAINER_ID>:/scratch`)**, unpack data and clone the code repo (`https://github.com/Ijas14/huttr_code.git`):
+   ```bash
+   mkdir -p /scratch/hutter_prz /scratch/hutter_prz/priors_205 /scratch/hutter_prz/checkpoints
+   python3 -m zipfile -e /scratch/tier_b_mi300x_data.zip /scratch/hutter_prz/
+   git clone https://github.com/Ijas14/huttr_code.git /scratch/hutter_prz/mi300x_train
+   ```
+   *(Later, whenever code is updated on GitHub, just run `cd /scratch/hutter_prz/mi300x_train && git pull` — zero data re-upload.)*
 
 ---
 

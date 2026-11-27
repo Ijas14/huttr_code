@@ -1,10 +1,10 @@
-data/
-models/
+/data/
+/models/
 *.ufp8
 *.tch
 *.bin
 *.zip
-priors_205/
-checkpoints/
+/priors_205/
+/checkpoints/
 __pycache__/
-precompute_full205_ppmd
+/mi300x_training/precompute_full205_ppmd

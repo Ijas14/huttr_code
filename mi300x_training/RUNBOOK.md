@@ -108,9 +108,11 @@ Measured `AMD Instinct MI300X VF` (`191.69 GB` HBM3) winners:
 
 ---
 
-## Step 6: Run Continuous Training (`stage1_bf16 -> qat -> cooldown_export`)
+## Step 6: Run Stage 1 (`bf16`) $\to$ QAT + Cooldown (`stage1_bf16_ep3.tch` $\to$ INT4)
 
-Run inside `tmux` (`train`, live logs go to stdout + `/scratch/hutter_prz/checkpoints/train.log` + `metrics.jsonl`):
+Running Stage 1 and QAT+Cooldown as two clean passes prevents QAT from starting at the bottom of Stage 1's decayed LR (`~5e-6`, which stalls INT4 recovery):
+
+### 6A. Stage 1 (`3` epochs `bf16`, `~4.6 min/epoch`)
 ```bash
 tmux new -s train
 cd /scratch/hutter_prz/mi300x_train
@@ -119,12 +121,29 @@ python3 -m mi300x_training.train_mi300x \
   --init-ckpt models/6m.tch \
   --out-dir /scratch/hutter_prz/checkpoints \
   --bench-json /scratch/hutter_prz/bench_mi300x.json \
-  --mode all \
+  --mode stage1_bf16 \
   --stage1-epochs 3 \
-  --qat-epochs 1 \
-  --cooldown-epochs 1 \
   --dev-tokens 1500000 \
   --lr 1.5e-5 \
+  --log-every 50 \
+  --eval-every 500 \
+  --save-every 500
+```
+
+### 6B. QAT (`2` epochs) + Cooldown Export (`1` epoch) from `stage1_bf16_ep3.tch` (`~3.0e-5 -> 1.5e-6`)
+```bash
+python3 -m mi300x_training.train_mi300x \
+  --data-dir /scratch/hutter_prz/priors_205 \
+  --out-dir /scratch/hutter_prz/checkpoints \
+  --bench-json /scratch/hutter_prz/bench_mi300x.json \
+  --resume /scratch/hutter_prz/checkpoints/stage1_bf16_ep3.tch \
+  --mode all \
+  --stage1-epochs 0 \
+  --qat-epochs 2 \
+  --cooldown-epochs 1 \
+  --total-steps 10134 \
+  --lr 6e-5 \
+  --dev-tokens 1500000 \
   --log-every 50 \
   --eval-every 500 \
   --save-every 500
@@ -133,17 +152,19 @@ python3 -m mi300x_training.train_mi300x \
 *(If running without `bench_mi300x.json`, pass `--batch-size 256 --seq-len 1024 --compile-mode default --sdpa flash --vocab-pad 256 --optimizer batched_muon`.)*
 
 ### If Interrupted / Resuming
-Resume from the latest mid-epoch or epoch-end checkpoint without losing optimizer state:
+Resume from the latest mid-epoch or epoch-end checkpoint without losing optimizer state (for QAT/Cooldown resume, keep `--stage1-epochs 0 --qat-epochs 2 --cooldown-epochs 1 --total-steps 10134 --lr 6e-5`):
 ```bash
 python3 -m mi300x_training.train_mi300x \
   --data-dir /scratch/hutter_prz/priors_205 \
   --out-dir /scratch/hutter_prz/checkpoints \
   --bench-json /scratch/hutter_prz/bench_mi300x.json \
-  --resume /scratch/hutter_prz/checkpoints/stage1_bf16_latest_step.tch \
+  --resume /scratch/hutter_prz/checkpoints/qat_latest_step.tch \
   --mode all \
-  --stage1-epochs 3 \
-  --qat-epochs 1 \
+  --stage1-epochs 0 \
+  --qat-epochs 2 \
   --cooldown-epochs 1 \
+  --total-steps 10134 \
+  --lr 6e-5 \
   --dev-tokens 1500000 \
   --log-every 50 \
   --eval-every 500 \

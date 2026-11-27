@@ -82,22 +82,26 @@ tmux new -d -s precompute "cd /scratch/hutter_prz/mi300x_train && taskset -c 19 
 
 ---
 
-## Step 5: Fine-Grained `bench_mi300x` Sweep in Parallel (Find `<= 10 min/epoch` Config)
+## Step 5: Targeted `bench_mi300x` Sweep in Parallel *(Optional — Already Measured!)*
 
-While `precompute` runs on core `19`, run the GPU sweeper in its own `tmux` session on cores `0-18` (uses synthetic HBM3 tensors — zero disk conflict with `priors_205/`):
+While `precompute` runs on core `19`, you can either skip straight to the pre-measured winning MI300X flags (`docs/mi300x_benchmark_results.md`) OR re-run the fast 60-config targeted sweep (~3–4 min) on cores `0-18`:
 ```bash
+tmux kill-session -t bench 2>/dev/null || true
 tmux new -s bench
 cd /scratch/hutter_prz/mi300x_train
 taskset -c 0-18 python3 -m mi300x_training.bench_mi300x \
-  --preset full \
+  --preset quick \
+  --batch-sizes 64 128 256 \
+  --seq-lens 1024 \
+  --compile-modes off default reduce-overhead \
+  --sdpa-backends flash efficient \
   --out-json /scratch/hutter_prz/bench_mi300x.json \
   --log-file /scratch/hutter_prz/bench_mi300x.log
 ```
-Check:
-- `preflight.fla_parity_ok == True`
-- Leaderboard winners hitting `<= 10.0 min/epoch` (`>= 740,850 tok/s`)
-- Recommended Stage 1 and QAT CLI flags saved in `/scratch/hutter_prz/bench_mi300x.json`.
-- Before Step 6, verify `precompute` finished:
+Measured `AMD Instinct MI300X VF` (`191.69 GB` HBM3) winners:
+- **Stage 1 (`bf16`):** `B=256, T=1024, compile=default, sdpa=flash, ce_256, batched_muon` $\to$ **`1,497,985.8 tok/s` (`4.95 min/epoch`, `28.56 GB` VRAM)**
+- **QAT (`bf16` w/ `fp32` scales):** `B=256, T=1024, compile=off, sdpa=efficient, ce_205, batched_muon` $\to$ **`446,059.3 tok/s` (`16.61 min/epoch`, `64.66 GB` VRAM)**
+- Before Step 6, verify `precompute` finished cleanly:
   ```bash
   ls -lh /scratch/hutter_prz/priors_205/priors_full205.ufp8 /scratch/hutter_prz/priors_205/mass_diagnostic.json
   ```
@@ -106,8 +110,9 @@ Check:
 
 ## Step 6: Run Continuous Training (`stage1_bf16 -> qat -> cooldown_export`)
 
-Run inside `tmux` (live logs go to stdout + `/scratch/hutter_prz/checkpoints/train.log` + `metrics.jsonl`):
+Run inside `tmux` (`train`, live logs go to stdout + `/scratch/hutter_prz/checkpoints/train.log` + `metrics.jsonl`):
 ```bash
+tmux new -s train
 cd /scratch/hutter_prz/mi300x_train
 python3 -m mi300x_training.train_mi300x \
   --data-dir /scratch/hutter_prz/priors_205 \
@@ -126,6 +131,7 @@ python3 -m mi300x_training.train_mi300x \
   --export-path /scratch/hutter_prz/checkpoints/static15_weights_tierb.bin
 ```
 *(In a second SSH terminal, watch live progress anytime with: `tail -f /scratch/hutter_prz/checkpoints/train.log`)*
+*(If running without `bench_mi300x.json`, pass `--batch-size 256 --seq-len 1024 --compile-mode default --sdpa flash --vocab-pad 256 --optimizer batched_muon`.)*
 
 ### If Interrupted / Resuming
 Resume from the latest mid-epoch or epoch-end checkpoint without losing optimizer state:
@@ -150,12 +156,19 @@ python3 -m mi300x_training.train_mi300x \
 
 ## Step 7: Download Exported Weights & Terminate Droplet
 
-1. Copy `/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin` (`<= 2,940,000 B`), `bench_mi300x.json`, `train.log`, and `metrics.jsonl` back to your local machine:
+1. Copy `/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin` (`<= 2,940,000 B`), `bench_mi300x.json`, `train.log`, and `metrics.jsonl` out of the container to the droplet host, then `scp` back to your laptop:
    ```bash
+   # On the droplet host:
+   docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin /tmp/
+   docker cp <CONTAINER_ID>:/scratch/hutter_prz/bench_mi300x.json /tmp/
+   docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/train.log /tmp/mi300x_train.log
+   docker cp <CONTAINER_ID>:/scratch/hutter_prz/checkpoints/metrics.jsonl /tmp/mi300x_metrics.jsonl
+
    # On your laptop:
-   scp root@<DROPLET_IP>:/scratch/hutter_prz/checkpoints/static15_weights_tierb.bin /mnt/Library/hutter_prz/models/
-   scp root@<DROPLET_IP>:/scratch/hutter_prz/bench_mi300x.json /mnt/Library/hutter_prz/docs/
-   scp root@<DROPLET_IP>:/scratch/hutter_prz/checkpoints/train.log /mnt/Library/hutter_prz/docs/mi300x_train.log
+   scp root@<DROPLET_IP>:/tmp/static15_weights_tierb.bin /mnt/Library/hutter_prz/models/
+   scp root@<DROPLET_IP>:/tmp/bench_mi300x.json /mnt/Library/hutter_prz/docs/
+   scp root@<DROPLET_IP>:/tmp/mi300x_train.log /mnt/Library/hutter_prz/docs/
+   scp root@<DROPLET_IP>:/tmp/mi300x_metrics.jsonl /mnt/Library/hutter_prz/docs/
    ```
 2. **Immediately destroy/terminate the MI300X droplet** on AMD Developer Cloud so billing stops.
 

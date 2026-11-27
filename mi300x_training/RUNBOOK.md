@@ -108,11 +108,11 @@ Measured `AMD Instinct MI300X VF` (`191.69 GB` HBM3) winners:
 
 ---
 
-## Step 6: Run Stage 1 (`bf16`) $\to$ QAT + Cooldown (`stage1_bf16_ep3.tch` $\to$ INT4)
+## Step 6: Run Stage 1 (`bf16`) $\to$ QAT + Cooldown (`10 + 6 + 1` epochs)
 
-Running Stage 1 and QAT+Cooldown as two clean passes prevents QAT from starting at the bottom of Stage 1's decayed LR (`~5e-6`, which stalls INT4 recovery):
+Running Stage 1 (`10` epochs `bf16`, `~50 min`) and QAT+Cooldown (`6` QAT + `1` Cooldown epochs, `~1h 55m`) as two passes lets `bf16` converge first and gives INT4 QAT a healthy `~9.5e-5 -> 6.3e-6` LR budget to recover:
 
-### 6A. Stage 1 (`3` epochs `bf16`, `~4.6 min/epoch`)
+### 6A. Stage 1 (`10` epochs `bf16`, `~4.95 min/epoch`)
 ```bash
 tmux new -s train
 cd /scratch/hutter_prz/mi300x_train
@@ -122,28 +122,28 @@ python3 -m mi300x_training.train_mi300x \
   --out-dir /scratch/hutter_prz/checkpoints \
   --bench-json /scratch/hutter_prz/bench_mi300x.json \
   --mode stage1_bf16 \
-  --stage1-epochs 3 \
+  --stage1-epochs 10 \
   --strata-eval-json mi300x_training/stratified_dev_spans.json \
   --dev-tokens 0 \
-  --lr 1.5e-5 \
+  --lr 3e-5 \
   --log-every 50 \
   --eval-every 500 \
   --save-every 500
 ```
 
-### 6B. QAT (`2` epochs) + Cooldown Export (`1` epoch) from `stage1_bf16_ep3.tch` (`~3.0e-5 -> 1.5e-6`)
+### 6B. QAT (`6` epochs) + Cooldown Export (`1` epoch) from `stage1_bf16_ep10.tch` (`~9.5e-5 -> 6.3e-6`)
 ```bash
 python3 -m mi300x_training.train_mi300x \
   --data-dir /scratch/hutter_prz/priors_205 \
   --out-dir /scratch/hutter_prz/checkpoints \
   --bench-json /scratch/hutter_prz/bench_mi300x.json \
-  --resume /scratch/hutter_prz/checkpoints/stage1_bf16_ep3.tch \
+  --resume /scratch/hutter_prz/checkpoints/stage1_bf16_ep10.tch \
   --mode all \
   --stage1-epochs 0 \
-  --qat-epochs 2 \
+  --qat-epochs 6 \
   --cooldown-epochs 1 \
-  --total-steps 10134 \
-  --lr 6e-5 \
+  --total-steps 28713 \
+  --lr 2.5e-4 \
   --strata-eval-json mi300x_training/stratified_dev_spans.json \
   --dev-tokens 0 \
   --log-every 50 \
@@ -154,7 +154,7 @@ python3 -m mi300x_training.train_mi300x \
 *(If running without `bench_mi300x.json`, pass `--batch-size 256 --seq-len 1024 --compile-mode default --sdpa flash --vocab-pad 256 --optimizer batched_muon`.)*
 
 ### If Interrupted / Resuming
-Resume from the latest mid-epoch or epoch-end checkpoint without losing optimizer state (for QAT/Cooldown resume, keep `--stage1-epochs 0 --qat-epochs 2 --cooldown-epochs 1 --total-steps 10134 --lr 6e-5`):
+Resume from the latest mid-epoch or epoch-end checkpoint without losing optimizer state (for QAT/Cooldown resume, keep `--stage1-epochs 0 --qat-epochs 6 --cooldown-epochs 1 --total-steps 28713 --lr 2.5e-4`):
 ```bash
 python3 -m mi300x_training.train_mi300x \
   --data-dir /scratch/hutter_prz/priors_205 \
@@ -163,10 +163,10 @@ python3 -m mi300x_training.train_mi300x \
   --resume /scratch/hutter_prz/checkpoints/qat_latest_step.tch \
   --mode all \
   --stage1-epochs 0 \
-  --qat-epochs 2 \
+  --qat-epochs 6 \
   --cooldown-epochs 1 \
-  --total-steps 10134 \
-  --lr 6e-5 \
+  --total-steps 28713 \
+  --lr 2.5e-4 \
   --strata-eval-json mi300x_training/stratified_dev_spans.json \
   --dev-tokens 0 \
   --log-every 50 \

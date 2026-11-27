@@ -9,6 +9,23 @@ echo "[1/5] Environment roots:"
 echo "  DATA_ROOT=$DATA_ROOT"
 echo "  CODE_ROOT=$CODE_ROOT"
 
+MISSING_PKGS=()
+for cmd_pkg in zip:zip unzip:unzip tmux:tmux g++:g++ make:make; do
+    cmd="${cmd_pkg%%:*}"
+    pkg="${cmd_pkg##*:}"
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        MISSING_PKGS+=("$pkg")
+    fi
+done
+if [[ ${#MISSING_PKGS[@]} -gt 0 ]] && command -v apt-get >/dev/null 2>&1; then
+    echo "  Installing missing system packages: ${MISSING_PKGS[*]}"
+    SUDO_CMD=""
+    if [[ "$(id -u)" -ne 0 ]] && command -v sudo >/dev/null 2>&1; then
+        SUDO_CMD="sudo"
+    fi
+    $SUDO_CMD apt-get update && $SUDO_CMD apt-get install -y "${MISSING_PKGS[@]}"
+fi
+
 cd "$CODE_ROOT"
 
 if [[ ! -e "$CODE_ROOT/data" && -d "$DATA_ROOT/data" ]]; then

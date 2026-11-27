@@ -58,29 +58,11 @@ This automatically:
 
 ---
 
-## Step 4: Fine-Grained `bench_mi300x` Sweep (Find `<= 10 min/epoch` Config)
+## Step 4: Launch `(256 MB, _CutOff=1)` Prior Precompute FIRST in Dedicated `tmux` (`~20–30 min`)
 
-Run inside `tmux` so SSH drops never kill it:
+Start this right after `setup_mi300x.sh` in its **own `tmux` session** pinned to core `19` so it runs uninterrupted (`0%` GPU, `~350 MB` RAM) while you run `bench_mi300x` on the GPU:
 ```bash
-tmux new -s mi300x
-cd /scratch/hutter_prz/mi300x_train
-python3 -m mi300x_training.bench_mi300x \
-  --preset full \
-  --out-json /scratch/hutter_prz/bench_mi300x.json \
-  --log-file /scratch/hutter_prz/bench_mi300x.log
-```
-Check:
-- `preflight.fla_parity_ok == True`
-- Leaderboard winners hitting `<= 10.0 min/epoch` (`>= 740,850 tok/s`)
-- Recommended Stage 1 and QAT CLI flags saved in `/scratch/hutter_prz/bench_mi300x.json`.
-
----
-
-## Step 5: Generate Decode-Matched `(256 MB, _CutOff=1)` Full-205 Priors (`~20–30 min` Once)
-
-```bash
-cd /scratch/hutter_prz/mi300x_train
-./mi300x_training/precompute_full205_ppmd \
+tmux new -d -s precompute "cd /scratch/hutter_prz/mi300x_train && taskset -c 19 ./mi300x_training/precompute_full205_ppmd \
   --tokens data/tier_b_dict.uint8 \
   --bounds data/tier_b_dict_boundaries.int32 \
   --titles data/tier_b_titles_dict.uint8 \
@@ -89,9 +71,33 @@ cd /scratch/hutter_prz/mi300x_train
   --out-dir /scratch/hutter_prz/priors_205 \
   --format full205_ufp8 \
   --mem-mb 256 \
-  --cutoff 1
+  --cutoff 1 \
+  2>&1 | tee /scratch/hutter_prz/precompute.log"
 ```
-Verify `/scratch/hutter_prz/priors_205/priors_full205.ufp8` (`~91.1 GB`) and `mass_diagnostic.json` (`"format": "full205_ufp8"`, `"ppmd_mem_mb": 256`, `"ppmd_cutoff": 1`).
+- Watch anytime with: `tail -f /scratch/hutter_prz/precompute.log` (or `tmux attach -t precompute`, detach with `Ctrl+B` then `D`).
+- **Rule:** Do NOT run `make -B` or launch `train_mi300x.py` until `/scratch/hutter_prz/priors_205/mass_diagnostic.json` exists and `tmux ls` shows `precompute` finished cleanly (`exit 0`).
+
+---
+
+## Step 5: Fine-Grained `bench_mi300x` Sweep in Parallel (Find `<= 10 min/epoch` Config)
+
+While `precompute` runs on core `19`, run the GPU sweeper in its own `tmux` session on cores `0-18` (uses synthetic HBM3 tensors — zero disk conflict with `priors_205/`):
+```bash
+tmux new -s bench
+cd /scratch/hutter_prz/mi300x_train
+taskset -c 0-18 python3 -m mi300x_training.bench_mi300x \
+  --preset full \
+  --out-json /scratch/hutter_prz/bench_mi300x.json \
+  --log-file /scratch/hutter_prz/bench_mi300x.log
+```
+Check:
+- `preflight.fla_parity_ok == True`
+- Leaderboard winners hitting `<= 10.0 min/epoch` (`>= 740,850 tok/s`)
+- Recommended Stage 1 and QAT CLI flags saved in `/scratch/hutter_prz/bench_mi300x.json`.
+- Before Step 6, verify `precompute` finished:
+  ```bash
+  ls -lh /scratch/hutter_prz/priors_205/priors_full205.ufp8 /scratch/hutter_prz/priors_205/mass_diagnostic.json
+  ```
 
 ---
 
